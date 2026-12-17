@@ -7,6 +7,7 @@ import {
   countdown,
   money,
   discountLabel,
+  priceLabel,
 } from "./pricing.js";
 import { createLead } from "./contracts.js";
 import { openSheet, esc, closeSheet } from "./ui.js";
@@ -55,7 +56,9 @@ function render() {
   $("hero-img").src = current.images.hero;
   $("hero-img").alt =
     descriptions[current.images.hero] || current.name + " session photograph";
-  $("collection-name").textContent = "The " + current.name + " Collection";
+  const collection = $("collection-name");
+  if (collection)
+    collection.textContent = current.name + " · @martincruzpresents";
   $("gallery-theme").textContent = current.name;
   const key = JSON.stringify(current.images.gallery);
   if (key !== galleryKey) {
@@ -103,15 +106,18 @@ function render() {
         "</h3><p>" +
         esc(p.description) +
         '</p><div class="price">' +
-        (q.sale ? "<del>" + money(q.original) + "</del> " : "") +
-        (p.pricePrefix ? esc(p.pricePrefix) + " " : "") +
-        money(q.price) +
-        (p.unit ? " <small>/ " + esc(p.unit) + "</small>" : "") +
+        (q.sale && !p.quoteOnly
+          ? "<del>" + money(q.original) + "</del> "
+          : "") +
+        esc(priceLabel(p, s)) +
+        (p.unit && !p.quoteOnly
+          ? " <small>/ " + esc(p.unit) + "</small>"
+          : "") +
         "</div><ul>" +
         p.includes.map((i) => "<li>" + esc(i) + "</li>").join("") +
         '</ul><a href="#inquiry" data-pkg="' +
         esc(p.id) +
-        '">Inquire about this session</a></article>'
+        '">Request this service</a></article>'
       );
     })
     .join("");
@@ -126,8 +132,7 @@ function render() {
           '">' +
           esc(p.name) +
           " · " +
-          (p.pricePrefix ? esc(p.pricePrefix) + " " : "") +
-          money(quote(p, s).price) +
+          esc(priceLabel(p, s)) +
           "</option>",
       )
       .join("");
@@ -136,6 +141,27 @@ function render() {
   $("copyright").textContent =
     "© " + new Date().getFullYear() + " " + s.settings.businessName;
   $("theme-switch").hidden = !s.settings.showSwitcher || embedded;
+  const contact = s.settings.contact;
+  const facts = $("contact-facts");
+  if (contact && facts) {
+    facts.innerHTML =
+      (contact.region ? "<li>" + esc(contact.region) + "</li>" : "") +
+      '<li><a href="mailto:' +
+      esc(contact.email) +
+      '">' +
+      esc(contact.email) +
+      "</a></li>" +
+      '<li><a href="tel:' +
+      esc(contact.phone.replace(/\D/g, "")) +
+      '">' +
+      esc(contact.phone) +
+      "</a></li>" +
+      '<li><a href="https://www.instagram.com/' +
+      esc(contact.instagram) +
+      '/" target="_blank" rel="noopener noreferrer">@' +
+      esc(contact.instagram) +
+      "</a></li>";
+  }
 }
 await ready;
 const overlay = document.createElement("div");

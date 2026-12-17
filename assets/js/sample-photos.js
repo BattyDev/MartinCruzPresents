@@ -1,4 +1,12 @@
 export const descriptions = {
+  "assets/img/marty/hero-reel.jpg":
+    "Still from Martin Cruz’s highlight reel on @martincruzpresents",
+  "assets/img/marty/gallery-1.jpg": "Work from @martincruzpresents",
+  "assets/img/marty/gallery-2.jpg": "Work from @martincruzpresents",
+  "assets/img/marty/gallery-3.jpg": "Work from @martincruzpresents",
+  "assets/img/marty/gallery-4.jpg": "Work from @martincruzpresents",
+  "assets/img/marty/gallery-5.jpg": "Work from @martincruzpresents",
+  "assets/img/marty/gallery-6.jpg": "Work from @martincruzpresents",
   "assets/img/packages/mini.webp":
     "A smiling child sitting barefoot on a wooden stool",
   "assets/img/packages/family.webp":
@@ -30,7 +38,8 @@ export const descriptions = {
 };
 
 export const packagePhotos = {
-  "photo-coverage": "assets/img/samples/halloween.webp",
-  "video-production": "assets/img/samples/camera.webp",
-  "gfx-promo": "assets/img/packages/prints.webp",
+  "photo-coverage": "assets/img/marty/gallery-5.jpg",
+  "video-production": "assets/img/marty/hero-reel.jpg",
+  "gfx-promo": "assets/img/marty/gallery-2.jpg",
+  "custom-scope": "assets/img/marty/gallery-3.jpg",
 };

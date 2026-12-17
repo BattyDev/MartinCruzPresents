@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="assets/css/public.css" />
     <script type="module" src="assets/js/public.js"></script>
   </head>
-  <body>
+  <body class="mcp-site">
     <a class="skip" href="#main">Skip to content</a>
     <div id="banner" hidden></div>
     <header class="public-header">
@@ -66,30 +66,33 @@
               <svg class="icon" aria-hidden="true">
                 <use href="assets/img/icons.svg#arrow"></use></svg
             ></a>
-            <p class="hero-extra">
-              <a
-                href="https://www.youtube.com/playlist?list=PLx4mPfX0LTD28hpDmz2Pvu2o6jyimMeXI"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Watch video work on YouTube</a
-              >
-            </p>
           </div>
-          <figure class="photo-mount">
-            <span class="tape" aria-hidden="true"></span
-            ><img
-              id="hero-img"
-              width="1600"
-              height="900"
-              alt="Hands on a camera in a studio setting"
-            />
-            <figcaption>
-              <span id="collection-name">The Studio Collection</span
-              ><svg class="icon" aria-hidden="true">
-                <use href="assets/img/icons.svg#star"></use>
-              </svg>
-            </figcaption>
-          </figure>
+          <div class="hero-media">
+            <div class="hero-player">
+              <iframe
+                title="Martin Cruz — video playlist"
+                src="https://www.youtube.com/embed/videoseries?list=PLx4mPfX0LTD28hpDmz2Pvu2o6jyimMeXI"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <a
+              class="hero-frame"
+              href="https://www.instagram.com/martincruzpresents/reel/DWHL38pirk4/"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><img
+                id="hero-img"
+                width="1600"
+                height="900"
+                alt="Featured reel from @martincruzpresents"
+              /><span class="hero-frame-label"
+                ><span id="collection-name">Featured reel</span> · open on
+                Instagram</span
+              ></a
+            >
+          </div>
         </div>
       </section>
       <section id="gallery" class="wrap section gallery-section">
@@ -104,9 +107,9 @@
             <h2>On camera<span>.</span></h2>
           </div>
           <p class="gallery-note">
-            Stand-in photography for the
-            <em id="gallery-theme">Studio</em> look.
-            <a href="photo-credits.html">Photo credits</a>
+            Frames pulled from
+            <em id="gallery-theme">Studio</em> · @martincruzpresents.
+            <a href="photo-credits.html">Credits</a>
           </p>
         </div>
         <div class="gallery-grid" id="gallery-grid"></div>
@@ -115,9 +118,9 @@
         <div class="wrap about-layout">
           <img
             class="portrait"
-            src="assets/img/samples/camera.webp"
+            src="assets/img/marty/gallery-1.jpg"
             loading="lazy"
-            alt="Hands reaching for a vintage camera"
+            alt="Martin Cruz behind the camera"
           />
           <div>
             <p class="kicker">
@@ -154,9 +157,10 @@
         </p>
         <h2>Rates &amp; packages<span>.</span></h2>
         <p class="section-desc">
-          Sample starting points from Martin's published rate card (confirm
-          before booking). Custom scopes — touring, multi-day events, full music
-          videos — are quoted after a short call.
+          Starting points from Martin’s published rate card — he’ll confirm
+          final numbers before you book. Hide any package in admin or pick
+          <strong>Custom scope</strong> for tours, multi-day events, and full
+          music videos.
         </p>
         <div id="package-list" class="package-list"></div>
       </section>
@@ -204,16 +208,10 @@
           </p>
           <h2>Let's build<br /><em>your visual.</em></h2>
           <p>
-            Pick a service and share timing, location, and links to references.
-            For fast-turn asks, DM
-            <a
-              href="https://www.instagram.com/martincruzpresents/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >@martincruzpresents</a
-            >
-            on Instagram.
+            Pick a service, timing, location, and links to references. For
+            fast-turn work, DM Instagram first.
           </p>
+          <ul class="contact-facts" id="contact-facts"></ul>
           <small>Demo inquiry · Saved in this browser only</small>
         </div>
         <form id="inquiry-form">

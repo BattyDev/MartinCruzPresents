@@ -31,7 +31,7 @@ export function makeSnapshot(packageId) {
   return {
     packageName: pkg.name,
     includes: pkg.includes.join(", "),
-    price,
+    price: pkg.quoteOnly ? null : price,
     saleNote: note,
     business: state.settings.businessName,
     delivery: state.settings.deliveryDays,
@@ -185,8 +185,9 @@ export async function contractHTML(client) {
     });
   const template = await templateRequest;
   const snap = client.snapshot || makeSnapshot(client.packageId) || {};
-  const price = snap.price || 0;
-  const deposit = client.deposit ?? price / 2;
+  const quoted = snap.price == null;
+  const price = snap.price ?? 0;
+  const deposit = quoted ? 0 : (client.deposit ?? price / 2);
   const fields = {
     business_name: snap.business || get().settings.businessName,
     client_name: client.name,
@@ -198,10 +199,10 @@ export async function contractHTML(client) {
     session_date: dateLabel(client.date),
     session_time: client.time || "To be confirmed",
     session_location: client.location || "To be confirmed",
-    total_price: money(price),
+    total_price: quoted ? "To be quoted" : money(price),
     sale_note: snap.saleNote || "",
-    deposit_amount: money(deposit),
-    balance_due: money(price - deposit),
+    deposit_amount: quoted ? "TBD at booking" : money(deposit),
+    balance_due: quoted ? "TBD at booking" : money(price - deposit),
     delivery_days: snap.delivery || get().settings.deliveryDays,
     marketing_opt_out: client.optOut ? "Yes" : "No",
     client_signature: client.signedRecord?.name || "Awaiting client signature",

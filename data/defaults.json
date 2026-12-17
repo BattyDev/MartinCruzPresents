@@ -2,7 +2,13 @@
   "settings": {
     "businessName": "Martin Cruz Presents",
     "deliveryDays": 14,
-    "showSwitcher": true
+    "showSwitcher": true,
+    "contact": {
+      "email": "shotbymartincruz@gmail.com",
+      "phone": "(978) 394-1508",
+      "instagram": "martincruzpresents",
+      "region": "Salem & Greater Boston · travel worldwide"
+    }
   },
   "mode": "manual",
   "themeId": "studio",
@@ -19,7 +25,7 @@
         "accent": "#c9a227",
         "accentText": "#111116"
       },
-      "headingFont": "'Palatino Linotype', Georgia, serif",
+      "headingFont": "'Segoe UI', system-ui, -apple-system, sans-serif",
       "headline": "Visual stories\nthat move.",
       "subline": "Video, photo, and GFX from Salem to Boston — and wherever the job takes me.",
       "cta": "Request a quote",
@@ -27,14 +33,14 @@
       "overlay": "",
       "schedule": { "enabled": false, "start": "", "end": "" },
       "images": {
-        "hero": "assets/img/samples/camera.webp",
+        "hero": "assets/img/marty/hero-reel.jpg",
         "gallery": [
-          "assets/img/samples/valentines.webp",
-          "assets/img/samples/classic.webp",
-          "assets/img/samples/halloween.webp",
-          "assets/img/samples/summer.webp",
-          "assets/img/samples/milestone.webp",
-          "assets/img/samples/fall.webp"
+          "assets/img/marty/gallery-1.jpg",
+          "assets/img/marty/gallery-2.jpg",
+          "assets/img/marty/gallery-3.jpg",
+          "assets/img/marty/gallery-4.jpg",
+          "assets/img/marty/gallery-5.jpg",
+          "assets/img/marty/gallery-6.jpg"
         ]
       }
     },
@@ -49,7 +55,7 @@
         "accent": "#3d8bfd",
         "accentText": "#0d1117"
       },
-      "headingFont": "'Palatino Linotype', Georgia, serif",
+      "headingFont": "'Segoe UI', system-ui, -apple-system, sans-serif",
       "headline": "Every frame\ncounts.",
       "subline": "Corporate events, private celebrations, and brand shoots — photo and video together.",
       "cta": "Book event coverage",
@@ -57,14 +63,14 @@
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
       "images": {
-        "hero": "assets/img/packages/extended.webp",
+        "hero": "assets/img/marty/gallery-4.jpg",
         "gallery": [
-          "assets/img/packages/family.webp",
-          "assets/img/samples/thanksgiving.webp",
-          "assets/img/samples/spring.webp",
-          "assets/img/samples/classic.webp",
-          "assets/img/packages/mini.webp",
-          "assets/img/samples/milestone.webp"
+          "assets/img/marty/gallery-2.jpg",
+          "assets/img/marty/gallery-3.jpg",
+          "assets/img/marty/gallery-5.jpg",
+          "assets/img/marty/gallery-1.jpg",
+          "assets/img/marty/gallery-6.jpg",
+          "assets/img/marty/hero-reel.jpg"
         ]
       }
     },
@@ -79,7 +85,7 @@
         "accent": "#e85d75",
         "accentText": "#1a0a0e"
       },
-      "headingFont": "'Palatino Linotype', Georgia, serif",
+      "headingFont": "'Segoe UI', system-ui, -apple-system, sans-serif",
       "headline": "Lights up.\nCameras on.",
       "subline": "Clubs, concerts, and after-dark energy — the world that built the brand.",
       "cta": "Inquire for nightlife",
@@ -87,14 +93,14 @@
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
       "images": {
-        "hero": "assets/img/samples/halloween.webp",
+        "hero": "assets/img/marty/gallery-5.jpg",
         "gallery": [
-          "assets/img/samples/valentines.webp",
-          "assets/img/samples/summer.webp",
-          "assets/img/samples/halloween.webp",
-          "assets/img/samples/christmas.webp",
-          "assets/img/samples/fall.webp",
-          "assets/img/samples/classic.webp"
+          "assets/img/marty/gallery-6.jpg",
+          "assets/img/marty/gallery-1.jpg",
+          "assets/img/marty/gallery-3.jpg",
+          "assets/img/marty/gallery-2.jpg",
+          "assets/img/marty/hero-reel.jpg",
+          "assets/img/marty/gallery-4.jpg"
         ]
       }
     },
@@ -109,7 +115,7 @@
         "accent": "#7b5cff",
         "accentText": "#ffffff"
       },
-      "headingFont": "'Palatino Linotype', Georgia, serif",
+      "headingFont": "'Segoe UI', system-ui, -apple-system, sans-serif",
       "headline": "Sound meets\npicture.",
       "subline": "Music videos, BTS, and artist content — built for timelines and premieres.",
       "cta": "Start a video project",
@@ -117,14 +123,14 @@
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
       "images": {
-        "hero": "assets/img/samples/milestone.webp",
+        "hero": "assets/img/marty/gallery-3.jpg",
         "gallery": [
-          "assets/img/samples/classic.webp",
-          "assets/img/samples/valentines.webp",
-          "assets/img/samples/summer.webp",
-          "assets/img/samples/camera.webp",
-          "assets/img/samples/spring.webp",
-          "assets/img/samples/fall.webp"
+          "assets/img/marty/gallery-4.jpg",
+          "assets/img/marty/gallery-6.jpg",
+          "assets/img/marty/gallery-5.jpg",
+          "assets/img/marty/gallery-1.jpg",
+          "assets/img/marty/gallery-2.jpg",
+          "assets/img/marty/hero-reel.jpg"
         ]
       }
     }
@@ -172,6 +178,21 @@
         "Typical range $50–$150 for simple flyers",
         "Print and web-ready exports",
         "Revisions as outlined in contract"
+      ],
+      "visible": true,
+      "featured": false,
+      "unit": ""
+    },
+    {
+      "id": "custom-scope",
+      "name": "Custom scope",
+      "price": 0,
+      "quoteOnly": true,
+      "description": "Tours, multi-day events, full music videos, or anything outside the packages below.",
+      "includes": [
+        "Scope defined on a quick call",
+        "Written quote before booking",
+        "Photo, video, and GFX can mix in one agreement"
       ],
       "visible": true,
       "featured": false,

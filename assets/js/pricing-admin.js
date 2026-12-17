@@ -32,9 +32,10 @@ function priceRow(pkg, index, length) {
       <small>${esc(pkg.includes?.join(" · ") || pkg.description || "Edit package details")}</small>
       ${pkg.featured ? '<span class="price-tag">Featured</span>' : ""}
       ${pkg.visible === false ? '<span class="price-tag">Hidden</span>' : ""}
+      ${pkg.quoteOnly ? '<span class="price-tag">Quote only</span>' : ""}
     </button>
-    <div class="price-quick"><label><span class="price-sr">Sample price for ${title}</span><span aria-hidden="true">$</span>
-      <input type="number" inputmode="decimal" min="0" step="0.01" value="${Number(pkg.price)}" data-price></label>
+    <div class="price-quick"><label><span class="price-sr">Sample price for ${title}</span>${pkg.quoteOnly ? "" : '<span aria-hidden="true">$</span>'}
+      <input type="number" inputmode="decimal" min="0" step="0.01" value="${Number(pkg.price)}" data-price ${pkg.quoteOnly ? "disabled" : ""}></label>
       <small data-saved role="status">${pkg.unit ? "per " + esc(pkg.unit) : ""}</small>
     </div>
     <div class="price-order"><button type="button" data-move="-1" aria-label="Move ${title} up" ${index === 0 ? "disabled" : ""}>↑</button><button type="button" data-move="1" aria-label="Move ${title} down" ${index === length - 1 ? "disabled" : ""}>↓</button></div>
@@ -203,7 +204,8 @@ function editPackage(existing, render) {
     existing ? "Edit package" : "Add package",
     `<form class="price-form">
     <label>Package name<input required name="name" maxlength="100" value="${esc(pkg.name)}"></label>
-    <label>Price in USD${pkg.unit ? " per " + esc(pkg.unit) : ""}<input required name="price" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(String(pkg.price))}"></label>
+    <label>Price in USD${pkg.unit ? " per " + esc(pkg.unit) : ""}<input name="price" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(String(pkg.price))}" ${pkg.quoteOnly ? "" : "required"}></label>
+    <label class="price-check"><input type="checkbox" name="quoteOnly" ${pkg.quoteOnly ? "checked" : ""}> Contact for quote (hide dollar amount on site)</label>
     <label>Description<textarea name="description" rows="2">${esc(pkg.description || "")}</textarea></label>
     <label>Included items <small>One item per line</small><textarea name="includes" rows="3">${esc((pkg.includes || []).join("\n"))}</textarea></label>
     <label class="price-check"><input type="checkbox" name="visible" ${pkg.visible !== false ? "checked" : ""}> Show on website</label>
@@ -222,10 +224,12 @@ function editPackage(existing, render) {
       form.reportValidity();
       return;
     }
+    const quoteOnly = fields.has("quoteOnly");
     const entry = {
       ...pkg,
       name,
-      price: Number(fields.get("price")),
+      price: quoteOnly ? 0 : Number(fields.get("price")),
+      quoteOnly,
       description: fields.get("description").trim(),
       includes: fields
         .get("includes")

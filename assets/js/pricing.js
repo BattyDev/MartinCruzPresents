@@ -33,7 +33,17 @@ export function discountLabel(sale) {
     : `${money(sale.value)} off`;
 }
 
+export function priceLabel(pkg, state, now = new Date()) {
+  if (pkg.quoteOnly) return "Contact for quote";
+  const q = quote(pkg, state, now);
+  const prefix = pkg.pricePrefix ? `${pkg.pricePrefix} ` : "";
+  if (q.sale)
+    return `${prefix}${money(q.price)} (was ${money(q.original)})`;
+  return prefix + money(q.price);
+}
+
 export function quote(pkg, state, now = new Date()) {
+  if (pkg.quoteOnly) return { original: 0, price: 0, sale: null, note: "" };
   const original = Number(pkg.price);
   const live = activeSale(state, now);
   const sale =

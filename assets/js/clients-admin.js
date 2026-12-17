@@ -1,6 +1,6 @@
 import { get, subscribe } from "./store.js";
 import { esc, toast, openSheet, closeSheet } from "./ui.js";
-import { money, quote } from "./pricing.js";
+import { money, priceLabel, quote } from "./pricing.js";
 import {
   contractHTML,
   dateLabel,
@@ -227,7 +227,7 @@ function editClient(initial = {}, existingId = null) {
             ">" +
             e(p.name) +
             " · " +
-            money(quote(p, state).price) +
+            e(priceLabel(p, state)) +
             (p.visible === false ? " (studio only)" : "") +
             "</option>",
         )
@@ -237,10 +237,14 @@ function editClient(initial = {}, existingId = null) {
         "Deposit (USD)",
         "deposit",
         "number",
-        initial.deposit ?? snapshot.price / 2,
-        'required min="0" max="' +
-          snapshot.price +
-          '" step="0.01" inputmode="decimal"',
+        initial.deposit ??
+          (snapshot.price == null ? "" : snapshot.price / 2),
+        (snapshot.price == null
+          ? 'min="0" step="0.01" inputmode="decimal" placeholder="Quoted later"'
+          : 'required min="0" max="' +
+            snapshot.price +
+            '" step="0.01" inputmode="decimal"') +
+          (snapshot.price == null ? " disabled" : ""),
       ) +
       '<label class="client-field wide">Session notes<textarea name="notes" rows="3">' +
       e(initial.notes) +
@@ -252,11 +256,24 @@ function editClient(initial = {}, existingId = null) {
   );
   const form = sheet.querySelector("#client-editor");
   const fields = form.elements;
-  fields.packageId.onchange = () => {
-    const price = makeSnapshot(fields.packageId.value).price;
-    fields.deposit.max = price;
-    fields.deposit.value = price / 2;
-  };
+  function syncDeposit() {
+    const snap = makeSnapshot(fields.packageId.value);
+    const pkg = get().packages.find((p) => p.id === fields.packageId.value);
+    if (!snap?.price && pkg?.quoteOnly) {
+      fields.deposit.value = "";
+      fields.deposit.disabled = true;
+      fields.deposit.removeAttribute("required");
+      fields.deposit.removeAttribute("max");
+      fields.deposit.placeholder = "Quoted later";
+      return;
+    }
+    fields.deposit.disabled = false;
+    fields.deposit.required = true;
+    fields.deposit.max = snap.price;
+    fields.deposit.value = snap.price / 2;
+    fields.deposit.placeholder = "";
+  }
+  fields.packageId.onchange = syncDeposit;
   function validate(field) {
     let message = "";
     const value = field.value.trim();
