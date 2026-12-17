@@ -15,7 +15,7 @@ The remaining balance of **{{balance_due}}** is due on or before the session dat
 
 ## 3. Rescheduling & Cancellation
 Client may reschedule once with at least 48 hours' notice, subject to availability.
-Cancellations forfeit the retainer. If Photographer must cancel, all payments will be refunded.
+Cancellations forfeit the retainer. If Creator must cancel, all payments will be refunded.
 
 ## 4. Delivery
 Edited photos and/or video deliverables will be provided within {{delivery_days}} days of the project date, unless another timeline is written in the project notes.
@@ -26,9 +26,9 @@ Creator owns the copyright to all visual materials. Client receives the license 
 Creator may use work for portfolio and marketing unless Client opts out here: {{marketing_opt_out}}.
 
 ## 6. Limitation of Liability
-If images are lost or damaged due to equipment failure or circumstances beyond Photographer's control,
-Photographer's liability is limited to a refund of fees paid.
+If images are lost or damaged due to equipment failure or circumstances beyond Creator's control,
+Creator's liability is limited to a refund of fees paid.
 
 ## 7. Signatures
 Client: {{client_signature}}  Date: {{signed_date}}
-Photographer: {{business_name}}
+Creator: {{business_name}}

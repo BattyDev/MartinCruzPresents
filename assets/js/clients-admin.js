@@ -155,7 +155,7 @@ function outbox() {
   );
 }
 
-function input(label, key, type, value, options = "") {
+function input(label, key, type, value, options = "", hint = "") {
   return (
     '<label class="client-field">' +
     label +
@@ -167,7 +167,9 @@ function input(label, key, type, value, options = "") {
     e(value) +
     '" ' +
     options +
-    '><small class="client-error" data-error="' +
+    ">" +
+    (hint ? '<small class="client-hint">' + e(hint) + "</small>" : "") +
+    '<small class="client-error" data-error="' +
     key +
     '" aria-live="polite"></small></label>'
   );
@@ -182,7 +184,13 @@ function editClient(initial = {}, existingId = null) {
   }
   const selected =
     packages.find((p) => p.id === initial.packageId) || packages[0];
-  const snapshot = makeSnapshot(selected.id);
+  const initialCustom =
+    initial.customPrice ?? (selected.quoteOnly ? initial.snapshot?.price : null);
+  const snapshot = makeSnapshot(selected.id, initialCustom);
+  const rawDate = String(initial.date ?? "").trim();
+  const isoDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : "";
+  const dateHint =
+    rawDate && !isoDate ? `Client wrote: “${rawDate}”` : "";
   const sheet = openSheet(
     existingId ? "Client details" : "New client & contract",
     '<form id="client-editor"><p class="client-step">1 of 3 · Client details</p><div class="client-fields">' +
@@ -208,14 +216,14 @@ function editClient(initial = {}, existingId = null) {
         'required autocomplete="tel"',
       ) +
       input(
-        "Session location",
+        "Shoot location",
         "location",
         "text",
         initial.location,
         "required",
       ) +
-      input("Session date", "date", "date", initial.date, "required") +
-      input("Session time", "time", "time", initial.time, "required") +
+      input("Shoot date", "date", "date", isoDate, "required", dateHint) +
+      input("Start time", "time", "time", initial.time, "required") +
       '<label class="client-field">Package<select name="packageId">' +
       packages
         .map(
@@ -233,6 +241,17 @@ function editClient(initial = {}, existingId = null) {
         )
         .join("") +
       "</select></label>" +
+      '<div data-custom-wrap' +
+      (selected.quoteOnly ? "" : " hidden") +
+      ">" +
+      input(
+        "Custom total (USD)",
+        "customPrice",
+        "number",
+        initialCustom ?? "",
+        'min="0" step="0.01" inputmode="decimal" placeholder="Leave blank if TBD"',
+      ) +
+      "</div>" +
       input(
         "Deposit (USD)",
         "deposit",
@@ -240,13 +259,13 @@ function editClient(initial = {}, existingId = null) {
         initial.deposit ??
           (snapshot.price == null ? "" : snapshot.price / 2),
         (snapshot.price == null
-          ? 'min="0" step="0.01" inputmode="decimal" placeholder="Quoted later"'
+          ? 'min="0" step="0.01" inputmode="decimal" placeholder="Enter custom total first"'
           : 'required min="0" max="' +
             snapshot.price +
             '" step="0.01" inputmode="decimal"') +
           (snapshot.price == null ? " disabled" : ""),
       ) +
-      '<label class="client-field wide">Session notes<textarea name="notes" rows="3">' +
+      '<label class="client-field wide">Project notes<textarea name="notes" rows="3">' +
       e(initial.notes) +
       "</textarea></label></div>" +
       '<label class="client-check"><input type="checkbox" name="optOut" ' +
@@ -256,24 +275,41 @@ function editClient(initial = {}, existingId = null) {
   );
   const form = sheet.querySelector("#client-editor");
   const fields = form.elements;
-  function syncDeposit() {
-    const snap = makeSnapshot(fields.packageId.value);
+  const customWrap = form.querySelector("[data-custom-wrap]");
+  let depositTouched = initial.deposit != null;
+  function syncDeposit(resetDeposit = false) {
     const pkg = get().packages.find((p) => p.id === fields.packageId.value);
-    if (!snap?.price && pkg?.quoteOnly) {
+    const isQuote = Boolean(pkg?.quoteOnly);
+    customWrap.hidden = !isQuote;
+    const rawCustom = fields.customPrice.value.trim();
+    const snap = makeSnapshot(
+      fields.packageId.value,
+      isQuote && rawCustom !== "" ? Number(rawCustom) : null,
+    );
+    if (snap?.price == null) {
       fields.deposit.value = "";
       fields.deposit.disabled = true;
       fields.deposit.removeAttribute("required");
       fields.deposit.removeAttribute("max");
-      fields.deposit.placeholder = "Quoted later";
+      fields.deposit.placeholder = "Enter custom total first";
       return;
     }
     fields.deposit.disabled = false;
     fields.deposit.required = true;
     fields.deposit.max = snap.price;
-    fields.deposit.value = snap.price / 2;
+    if (resetDeposit || !depositTouched || fields.deposit.value === "") {
+      fields.deposit.value = snap.price / 2;
+    }
     fields.deposit.placeholder = "";
   }
-  fields.packageId.onchange = syncDeposit;
+  fields.packageId.onchange = () => {
+    depositTouched = false;
+    syncDeposit(true);
+  };
+  fields.customPrice.oninput = () => syncDeposit(false);
+  fields.deposit.oninput = () => {
+    depositTouched = fields.deposit.value.trim() !== "";
+  };
   function validate(field) {
     let message = "";
     const value = field.value.trim();
@@ -293,7 +329,7 @@ function editClient(initial = {}, existingId = null) {
         "Please enter " +
         (field.name === "name"
           ? "the client’s name."
-          : "the session location.");
+          : "the shoot location.");
     field.setCustomValidity(message);
     field.setAttribute("aria-invalid", String(!!message));
     sheet.querySelector('[data-error="' + field.name + '"]').textContent =
@@ -313,7 +349,12 @@ function editClient(initial = {}, existingId = null) {
     ["name", "email", "phone", "location"].forEach(
       (k) => (values[k] = values[k].trim()),
     );
-    values.deposit = Number(values.deposit);
+    const pkg = get().packages.find((p) => p.id === values.packageId);
+    const rawCustom = String(fields.customPrice.value ?? "").trim();
+    values.customPrice =
+      pkg?.quoteOnly && rawCustom !== "" ? Number(rawCustom) : null;
+    const rawDeposit = String(values.deposit ?? "").trim();
+    values.deposit = rawDeposit === "" ? null : Number(rawDeposit);
     values.optOut = fields.optOut.checked;
     const id = saveDraft(values, existingId).id;
     preview(id);
@@ -348,7 +389,7 @@ function compose(id) {
         "Subject",
         "subject",
         "text",
-        "Your photography session agreement",
+        "Your project agreement — " + get().settings.businessName,
         "required",
       ) +
       '<label class="client-field">Message<textarea name="message" rows="6" required>' +
@@ -357,7 +398,7 @@ function compose(id) {
           client.name +
           ",\n\nHere’s the agreement for your " +
           packageName(client) +
-          " session. Please review it and sign when you’re ready.\n\nThank you,\n" +
+          " project. Please review it and sign when you’re ready.\n\nThank you,\n" +
           get().settings.businessName,
       ) +
       '</textarea></label><p>The signing link is included in this demo email.</p><button class="client-primary">Email contract</button><p role="status" id="mail-status"></p></form>',
@@ -421,7 +462,7 @@ async function detail(id) {
       (["Sent", "Viewed"].includes(c.status)
         ? button("sign", "Simulate client signing")
         : "") +
-      button("duplicate", "Duplicate for new session") +
+      button("duplicate", "Duplicate for new shoot") +
       (!lead
         ? button("print", "Download PDF") + button("deposit", "Request deposit")
         : "") +

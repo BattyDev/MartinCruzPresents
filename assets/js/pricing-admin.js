@@ -48,7 +48,7 @@ function saleSection(state) {
   const pending = sale && sale.start > dateKey();
   if (!active && !pending)
     return `<section class="price-card offer-card"><div>
-    <h3>Seasonal sale</h3><p>Set a discount for all sessions or just a few.</p></div>
+    <h3>Promo / sale</h3><p>Set a discount for all packages or just a few.</p></div>
     <button class="price-primary" data-sale>Start a sale</button></section>`;
   const selection = sale.packageIds
     ? `${sale.packageIds.length} selected package${sale.packageIds.length === 1 ? "" : "s"}`
@@ -64,11 +64,11 @@ export function renderPricing(container) {
   clearInterval(clock);
   const state = get();
   container.innerHTML = `<div class="pricing-admin">
-    <header class="price-head"><h2>Pricing</h2><p>Manage your session packages and seasonal offers.</p></header>
+    <header class="price-head"><h2>Pricing</h2><p>Manage your service packages and promo offers.</p></header>
     ${saleSection(state)}
-    <section class="price-card package-card"><div class="price-heading"><div><h3>Session packages</h3><p>Sample — replace with your real price.</p></div>
+    <section class="price-card package-card"><div class="price-heading"><div><h3>Packages</h3><p>Sample rates — replace with your current pricing.</p></div>
     <button type="button" data-add>+ Add package</button></div>
-    <div class="price-rows">${state.packages.map((pkg, i) => priceRow(pkg, i, state.packages.length)).join("") || "<p>No packages yet. Add your first session above.</p>"}</div></section></div>`;
+    <div class="price-rows">${state.packages.map((pkg, i) => priceRow(pkg, i, state.packages.length)).join("") || "<p>No packages yet. Add your first package above.</p>"}</div></section></div>`;
   const root = container.querySelector(".pricing-admin");
   const render = () => renderPricing(container);
   const today = dateKey();
@@ -275,7 +275,7 @@ function saleWizard(render, existing) {
     ? structuredClone(existing)
     : {
         id: crypto.randomUUID(),
-        name: "Session special",
+        name: "Booking special",
         banner: "",
         type: "percent",
         value: 20,
@@ -288,18 +288,19 @@ function saleWizard(render, existing) {
   const sheet = openSheet(existing ? "Edit sale" : "Start a sale", "");
   const body = sheet.querySelector(".sheet-body");
   const suggestedBanner = () =>
-    `${draft.name || "Session special"} — ${discountLabel(draft)} through ${new Date(draft.end + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}!`;
+    `${draft.name || "Booking special"} — ${discountLabel(draft)} through ${new Date(draft.end + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}!`;
   function scopeFields() {
+    const priced = get().packages.filter((p) => !p.quoteOnly);
     return `<fieldset><legend>What's on sale?</legend>
       <label class="sale-choice"><input name="scope" type="radio" value="all" ${!draft.packageIds ? "checked" : ""}> All packages</label>
       <label class="sale-choice"><input name="scope" type="radio" value="some" ${draft.packageIds ? "checked" : ""}> Pick specific packages</label>
       <div class="sale-selected" ${draft.packageIds ? "" : "hidden"}>${
-        get()
-          .packages.map(
+        priced
+          .map(
             (p) =>
               `<label class="price-check"><input type="checkbox" name="selected" value="${esc(p.id)}" ${draft.packageIds?.includes(p.id) ? "checked" : ""}> ${esc(p.name)} · ${money(p.price)}</label>`,
           )
-          .join("") || "<p>Add a package first to select it here.</p>"
+          .join("") || "<p>Add a priced package first to select it here.</p>"
       }</div></fieldset>`;
   }
 
@@ -324,7 +325,7 @@ function saleWizard(render, existing) {
       <label data-start-label ${startsNow ? "hidden" : ""}>Start date<input name="start" type="date" required value="${esc(draft.start)}" ${startsNow ? "disabled" : ""}></label>
       <label>End date<input name="end" required type="date" min="${esc(draft.start)}" value="${esc(draft.end)}"></label>
       <div class="sale-picks" aria-label="Quick end dates"><button type="button" data-until="weekend">This weekend</button>
-      <button type="button" data-until="week">1 week</button><button type="button" data-until="christmas">Until Christmas</button></div></fieldset>
+      <button type="button" data-until="week">1 week</button><button type="button" data-until="month">End of month</button></div></fieldset>
       <label>Sale name<input name="name" required maxlength="100" value="${esc(draft.name)}"></label>
       <label>Banner text <small>Optional</small><textarea name="banner" rows="2" maxlength="250">${esc(draft.banner || (existing ? "" : suggestedBanner()))}</textarea></label>
       <label class="price-check"><input name="countdown" type="checkbox" ${draft.countdown ? "checked" : ""}> Show a countdown on the website</label>`;
@@ -417,11 +418,10 @@ function saleWizard(render, existing) {
         ? dateKey()
         : form.elements.start.value || dateKey();
       const day = new Date(startDay + "T12:00:00");
-      if (button.dataset.until === "christmas") {
-        const year =
-          day.getFullYear() +
-          (day.getMonth() === 11 && day.getDate() > 25 ? 1 : 0);
-        form.elements.end.value = dateKey(new Date(year, 11, 25));
+      if (button.dataset.until === "month") {
+        form.elements.end.value = dateKey(
+          new Date(day.getFullYear(), day.getMonth() + 1, 0),
+        );
       } else {
         day.setDate(
           day.getDate() +

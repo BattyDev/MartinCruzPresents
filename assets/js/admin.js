@@ -47,12 +47,12 @@ function relative(at) {
 await ready;
 $("business").textContent = get().settings.businessName;
 try {
-  if (sessionStorage.getItem("lp-demo-session") === "open") enter();
+  if (sessionStorage.getItem("mcp-demo-session") === "open") enter();
 } catch {}
 $("login").onsubmit = (e) => {
   e.preventDefault();
   try {
-    sessionStorage.setItem("lp-demo-session", "open");
+    sessionStorage.setItem("mcp-demo-session", "open");
   } catch {}
   enter();
 };

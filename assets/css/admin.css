@@ -292,3 +292,186 @@
     grid-column: 1/-1;
   }
 }
+
+/* Martin Cruz Presents dark studio admin skin */
+body.mcp-admin {
+  --bg: #09090b;
+  --surface: #121215;
+  --text: #f4f3ef;
+  --accent: #f4f3ef;
+  --accentText: #09090b;
+  --line: rgba(244, 243, 239, 0.14);
+  --heading-font: "IBM Plex Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  min-height: 100dvh;
+}
+body.mcp-admin .admin-brand {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+body.mcp-admin .admin-brand img {
+  object-fit: contain;
+  flex: none;
+}
+body.mcp-admin .demo-pill {
+  background: rgba(244, 243, 239, 0.08);
+  color: rgba(244, 243, 239, 0.78);
+  border-color: var(--line);
+}
+body.mcp-admin h1,
+body.mcp-admin h2 {
+  font-weight: 600;
+}
+body.mcp-admin h1 em {
+  font-style: normal;
+  opacity: 0.72;
+}
+body.mcp-admin .tabs button[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accentText);
+}
+body.mcp-admin .preview {
+  background: #0e0e11;
+}
+body.mcp-admin .preview iframe {
+  background: #09090b;
+  border-radius: 6px;
+}
+body.mcp-admin #welcome figure {
+  background: var(--surface);
+  padding: 0;
+  transform: none;
+  box-shadow: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+body.mcp-admin #welcome img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  display: block;
+}
+body.mcp-admin button,
+body.mcp-admin .btn {
+  border-radius: 5px;
+}
+body.mcp-admin button:hover,
+body.mcp-admin .btn:hover {
+  filter: brightness(1.12);
+}
+body.mcp-admin .primary:hover,
+body.mcp-admin button.primary:hover,
+body.mcp-admin .client-primary:hover {
+  filter: brightness(0.9);
+}
+body.mcp-admin .toasts > div,
+body.mcp-admin .storage-notice {
+  background: #f4f3ef;
+  color: #09090b;
+}
+body.mcp-admin .toasts button {
+  color: #09090b;
+  background: rgba(9, 9, 11, 0.1);
+}
+body.mcp-admin .sheet {
+  border-left: 1px solid var(--line);
+}
+body.mcp-admin .sheet::backdrop,
+body.mcp-admin dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+body.mcp-admin .theme-live {
+  background: var(--accent);
+  color: var(--accentText);
+}
+body.mcp-admin .theme-warning {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+body.mcp-admin .price-delete,
+body.mcp-admin .price-error,
+body.mcp-admin .client-error {
+  color: #f87171;
+}
+body.mcp-admin .client-button,
+body.mcp-admin .client-filters button {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+body.mcp-admin .client-primary,
+body.mcp-admin .client-filters button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accentText);
+  border-color: var(--accent);
+}
+body.mcp-admin .client-search,
+body.mcp-admin .client-field {
+  color: var(--text);
+}
+body.mcp-admin .client-field input,
+body.mcp-admin .client-field select,
+body.mcp-admin .client-field textarea,
+body.mcp-admin .client-search input {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+body.mcp-admin .client-hint {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: #fcd34d;
+  line-height: 1.35;
+}
+body.mcp-admin .client-row {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+body.mcp-admin .client-row:hover {
+  background: #1a1a1f;
+}
+body.mcp-admin .client-row-copy span,
+body.mcp-admin .client-outbox p,
+body.mcp-admin .client-empty,
+body.mcp-admin .client-timeline time,
+body.mcp-admin .client-step {
+  color: rgba(244, 243, 239, 0.62);
+}
+body.mcp-admin .client-status {
+  background: rgba(244, 243, 239, 0.1);
+  color: var(--text);
+}
+body.mcp-admin .state-lead {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+body.mcp-admin .state-draft {
+  background: rgba(161, 161, 170, 0.18);
+  color: #d4d4d8;
+}
+body.mcp-admin .state-sent {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+body.mcp-admin .state-viewed {
+  background: rgba(168, 85, 247, 0.18);
+  color: #d8b4fe;
+}
+body.mcp-admin .state-signed {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+body.mcp-admin .client-outbox,
+body.mcp-admin .sample-email {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}

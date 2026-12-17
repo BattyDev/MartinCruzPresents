@@ -68,13 +68,10 @@ function card(theme, selected, liveId) {
 
 function photoSheet(id) {
   const theme = themeById(id);
-  const slots = [
-    "hero",
-    ...theme.images.gallery.map((_, i) => "gallery-" + (i + 1)),
-  ];
+  const slots = theme.images.gallery.map((_, i) => "gallery-" + (i + 1));
   const dialog = openSheet(
     "Replace photos",
-    `<form class="theme-upload"><label>Photo slot<select name="slot">${slots.map((slot, i) => `<option value="${slot}">${i ? "Gallery " + i : "Hero image"}</option>`).join("")}</select></label>
+    `<form class="theme-upload"><label>Photo slot<select name="slot">${slots.map((slot, i) => `<option value="${slot}">Gallery ${i + 1}</option>`).join("")}</select></label>
     <p data-current></p><label>Choose a photo<input name="photo" type="file" accept="image/*"></label><img alt="Selected photo preview" hidden>
     <progress max="100" value="0" aria-label="Simulated upload progress" hidden></progress><p role="status"></p></form>`,
   );
@@ -96,7 +93,7 @@ function photoSheet(id) {
     const filename = themeById(id).filenames?.[form.elements.slot.value];
     form.querySelector("[data-current]").textContent = filename
       ? "Demo filename: " + filename
-      : "This slot uses a sample illustration.";
+      : "This slot uses a current portfolio photo.";
   }
   showFilename();
   form.elements.slot.onchange = () => {

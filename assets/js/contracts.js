@@ -14,25 +14,31 @@ export const signingLink = (id) => {
 };
 
 export function dateLabel(value, withTime = false) {
-  if (!value) return "To be confirmed";
-  const date = new Date(value.length === 10 ? value + "T12:00:00" : value);
-  if (Number.isNaN(date.getTime())) return "To be confirmed";
+  const raw = String(value ?? "").trim();
+  if (!raw) return "To be confirmed";
+  const date = new Date(raw.length === 10 ? raw + "T12:00:00" : raw);
+  if (Number.isNaN(date.getTime())) return raw;
   return date.toLocaleString("en-US", {
     dateStyle: "medium",
     ...(withTime ? { timeStyle: "short" } : {}),
   });
 }
 
-export function makeSnapshot(packageId) {
+export function makeSnapshot(packageId, customPrice = null) {
   const state = get();
   const pkg = state.packages.find((item) => item.id === packageId);
   if (!pkg) return null;
+  const hasCustom =
+    customPrice !== null &&
+    customPrice !== "" &&
+    Number.isFinite(Number(customPrice)) &&
+    Number(customPrice) >= 0;
   const { price, note } = quote(pkg, state);
   return {
     packageName: pkg.name,
     includes: pkg.includes.join(", "),
-    price: pkg.quoteOnly ? null : price,
-    saleNote: note,
+    price: pkg.quoteOnly ? (hasCustom ? Number(customPrice) : null) : price,
+    saleNote: pkg.quoteOnly ? "" : note,
     business: state.settings.businessName,
     delivery: state.settings.deliveryDays,
   };
@@ -67,7 +73,7 @@ export function saveDraft(fields, existingId) {
     ...fields,
     id: previous?.id || uid(),
     status: "Draft",
-    snapshot: makeSnapshot(fields.packageId),
+    snapshot: makeSnapshot(fields.packageId, fields.customPrice),
     contractDate: at,
     timeline: previous?.timeline || [{ label: "Created", at }],
   };
