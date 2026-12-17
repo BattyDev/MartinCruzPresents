@@ -35,12 +35,12 @@
       "images": {
         "hero": "assets/img/marty/ig-zuma-1.jpg",
         "gallery": [
-          "assets/img/marty/yt-bw-portrait.jpg",
-          "assets/img/marty/yt-night-street.jpg",
-          "assets/img/marty/yt-teal-studio.jpg",
-          "assets/img/marty/yt-blue-brick.jpg",
-          "assets/img/marty/yt-white-car.jpg",
-          "assets/img/marty/yt-mountain.jpg"
+          "assets/img/marty/ig-show-02.jpg",
+          "assets/img/marty/ig-show-03.jpg",
+          "assets/img/marty/ig-show-04.jpg",
+          "assets/img/marty/ig-show-05.jpg",
+          "assets/img/marty/ig-show-09.jpg",
+          "assets/img/marty/ig-show-10.jpg"
         ]
       }
     },
@@ -65,12 +65,12 @@
       "images": {
         "hero": "assets/img/marty/ig-zuma-1.jpg",
         "gallery": [
+          "assets/img/marty/ig-show-04.jpg",
+          "assets/img/marty/ig-show-05.jpg",
+          "assets/img/marty/ig-show-07.jpg",
           "assets/img/marty/ig-aug-2.jpg",
           "assets/img/marty/ig-aug-3.jpg",
-          "assets/img/marty/yt-mountain.jpg",
-          "assets/img/marty/yt-white-car.jpg",
-          "assets/img/marty/ig-aug-4.jpg",
-          "assets/img/marty/ig-aug-1.jpg"
+          "assets/img/marty/ig-aug-4.jpg"
         ]
       }
     },
@@ -95,12 +95,12 @@
       "images": {
         "hero": "assets/img/marty/ig-zuma-1.jpg",
         "gallery": [
-          "assets/img/marty/yt-bw-portrait.jpg",
-          "assets/img/marty/yt-night-street.jpg",
-          "assets/img/marty/yt-teal-studio.jpg",
-          "assets/img/marty/yt-blue-brick.jpg",
-          "assets/img/marty/yt-white-car.jpg",
-          "assets/img/marty/yt-mountain.jpg"
+          "assets/img/marty/ig-show-02.jpg",
+          "assets/img/marty/ig-show-03.jpg",
+          "assets/img/marty/ig-show-04.jpg",
+          "assets/img/marty/ig-show-05.jpg",
+          "assets/img/marty/ig-show-09.jpg",
+          "assets/img/marty/ig-show-10.jpg"
         ]
       }
     },
@@ -125,12 +125,12 @@
       "images": {
         "hero": "assets/img/marty/ig-zuma-1.jpg",
         "gallery": [
-          "assets/img/marty/yt-bw-portrait.jpg",
-          "assets/img/marty/yt-night-street.jpg",
-          "assets/img/marty/yt-teal-studio.jpg",
-          "assets/img/marty/yt-blue-brick.jpg",
-          "assets/img/marty/yt-white-car.jpg",
-          "assets/img/marty/yt-mountain.jpg"
+          "assets/img/marty/ig-show-02.jpg",
+          "assets/img/marty/ig-show-03.jpg",
+          "assets/img/marty/ig-show-04.jpg",
+          "assets/img/marty/ig-show-05.jpg",
+          "assets/img/marty/ig-show-09.jpg",
+          "assets/img/marty/ig-show-10.jpg"
         ]
       }
     }

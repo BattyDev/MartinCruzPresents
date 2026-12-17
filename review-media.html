@@ -122,6 +122,9 @@
         background: #000;
         cursor: zoom-in;
       }
+      .media.tall {
+        aspect-ratio: 4 / 5;
+      }
       .media.wide {
         aspect-ratio: 16 / 10;
       }
@@ -311,11 +314,12 @@
         <a class="back" href="./">Back to site</a>
       </div>
       <div class="filters" id="filters">
-        <button class="active" data-filter="hires">Real photos (16)</button>
-        <button data-filter="ig-hi">IG photos (9)</button>
-        <button data-filter="yt">YouTube HD (7)</button>
+        <button class="active" data-filter="ig-real">Real IG photos (19)</button>
+        <button data-filter="ig-show">Concert set (10)</button>
+        <button data-filter="ig-hi">IG BTS / portraits (9)</button>
         <button data-filter="live">Currently live</button>
         <button data-filter="picked">My picks</button>
+        <button data-filter="yt">YouTube thumbs (7)</button>
         <button data-filter="reel">Reel stills (20)</button>
         <button data-filter="ig">Older IG thumbs</button>
         <button data-filter="video">Video</button>
@@ -324,16 +328,14 @@
     </header>
     <main>
       <p class="intro">
-        Private review sheet (not linked on the site). Logged-out Instagram only
-        exposes 12 grid posts — 10 reels and 2 photo carousels (mostly photos of
-        Martin / BTS). The <strong>IG photos (9)</strong> are full-res pulls
-        from those carousels (up to 2160px orig), and
-        <strong>YouTube HD (7)</strong> are sharp 1280×720 frames from his
-        official playlist. The 20 lower-res reel screenshots are tucked in their
-        own tab. Tap any image to zoom, tag <strong>Work</strong>,
-        <strong>About</strong>, <strong>Poster</strong>, or
-        <strong>Skip</strong>, then tap <strong>Copy picks</strong> at the
-        bottom.
+        Private review sheet (not linked on the site). The default view shows
+        only <strong>real, full-res Instagram still photos (19)</strong>: 10
+        live concert / editorial collage slides from
+        <code>p/DJhIhAGNFLx</code> (1080×1350) plus 9 BTS/portrait photos of
+        Martin (up to 2160px orig). Video thumbnails and reel screenshots are
+        tucked in their own tabs. Tap any image to zoom, tag
+        <strong>Work</strong>, <strong>About</strong>, <strong>Poster</strong>,
+        or <strong>Skip</strong>, then tap <strong>Copy picks</strong>.
       </p>
       <div class="grid" id="grid"></div>
       <div class="notes-wrap">
@@ -367,6 +369,27 @@
     </dialog>
     <script>
       const items = [
+        // 10 real full-res IG concert photos / editorial collage (p/DJhIhAGNFLx)
+        ...[
+          ["01", "Concert #1 — Crouched performer on stage", ""],
+          ["02", "Concert #2 — Layered double exposure (your pick)", "Work #1"],
+          ["03", "Concert #3 — Red-lit stage performance", "Work #2"],
+          ["04", "Concert #4 — Packed crowd & stage collage", "Work #3"],
+          ["05", "Concert #5 — Dramatic stage lighting beams", "Work #4"],
+          ["06", "Concert #6 — Hazy stage silhouette", ""],
+          ["07", "Concert #7 — Vocalist under stage lights", ""],
+          ["08", "Concert #8 — Wide stage & crowd moment", ""],
+          ["09", "Concert #9 — Triple-exposure performance", "Work #5"],
+          ["10", "Concert #10 — Blue-lit live duo", "Work #6"],
+        ].map(([num, label, live]) => ({
+          id: `ig-show-${num}.jpg`,
+          src: `assets/img/marty/ig-show-${num}.jpg`,
+          group: "ig-show",
+          tall: true,
+          label,
+          note: "IG photo · 1080×1350",
+          live,
+        })),
         // Sharp full-res IG carousel photos (p/Db4DTiioPfq & p/DCO8hsWuCE7)
         {
           id: "ig-aug-2.jpg",
@@ -432,15 +455,14 @@
           label: "Candlelit table portrait (soft focus)",
           note: "IG carousel · 1440×1439 orig",
         },
-        // Sharp 1280×720 HD YouTube frames from official playlist
+        // YouTube 1280×720 thumbnails from official playlist
         {
           id: "yt-bw-portrait.jpg",
           src: "assets/img/marty/yt-bw-portrait.jpg",
           group: "yt",
           wide: true,
           label: "B&W hooded artist portrait",
-          note: "YouTube HD · 1280×720",
-          live: "Work #1",
+          note: "YouTube thumb · 1280×720",
         },
         {
           id: "yt-night-street.jpg",
@@ -448,8 +470,7 @@
           group: "yt",
           wide: true,
           label: "Moody night street scene",
-          note: "YouTube HD · 1280×720",
-          live: "Work #2",
+          note: "YouTube thumb · 1280×720",
         },
         {
           id: "yt-teal-studio.jpg",
@@ -457,8 +478,7 @@
           group: "yt",
           wide: true,
           label: "Teal-lit studio portrait",
-          note: "YouTube HD · 1280×720",
-          live: "Work #3",
+          note: "YouTube thumb · 1280×720",
         },
         {
           id: "yt-blue-brick.jpg",
@@ -466,8 +486,7 @@
           group: "yt",
           wide: true,
           label: "Blue-lit brick wall scene",
-          note: "YouTube HD · 1280×720",
-          live: "Work #4",
+          note: "YouTube thumb · 1280×720",
         },
         {
           id: "yt-white-car.jpg",
@@ -475,8 +494,7 @@
           group: "yt",
           wide: true,
           label: "Outdoor white sports car",
-          note: "YouTube HD · 1280×720",
-          live: "Work #5",
+          note: "YouTube thumb · 1280×720",
         },
         {
           id: "yt-mountain.jpg",
@@ -484,8 +502,7 @@
           group: "yt",
           wide: true,
           label: "Outdoor golden / mountain light",
-          note: "YouTube HD · 1280×720",
-          live: "Work #6",
+          note: "YouTube thumb · 1280×720",
         },
         {
           id: "yt-club-blue.jpg",
@@ -493,7 +510,7 @@
           group: "yt",
           wide: true,
           label: "Deep blue studio performance",
-          note: "YouTube HD · 1280×720",
+          note: "YouTube thumb · 1280×720",
         },
         // Videos
         {
@@ -614,7 +631,7 @@
         if (saved.notes) state.notes = saved.notes;
       } catch {}
 
-      let filter = "hires";
+      let filter = "ig-real";
       const grid = document.getElementById("grid");
       const summary = document.getElementById("summary");
       const notesEl = document.getElementById("notes");
@@ -647,8 +664,8 @@
       function render() {
         const list = items.filter((it) => {
           if (filter === "all") return true;
-          if (filter === "hires")
-            return it.group === "ig-hi" || it.group === "yt";
+          if (filter === "ig-real")
+            return it.group === "ig-show" || it.group === "ig-hi";
           if (filter === "live") return Boolean(it.live);
           if (filter === "picked")
             return state.picks[it.id] && state.picks[it.id] !== "skip";
@@ -671,7 +688,7 @@
                     <button type="button" data-id="${it.id}" data-role="skip" class="${role === "skip" ? "on" : ""}">Skip</button>
                   </div>`;
             return `<article class="card ${role === "skip" ? "is-skip" : ""}">
-              <div class="media ${it.wide ? "wide" : ""}">${media}${it.live ? `<span class="badge">Live: ${it.live}</span>` : ""}</div>
+              <div class="media ${it.tall ? "tall" : it.wide ? "wide" : ""}">${media}${it.live ? `<span class="badge">Live: ${it.live}</span>` : ""}</div>
               <div class="meta">
                 <div class="title">${it.label}</div>
                 <div class="file">${it.id}${it.note ? " · " + it.note : ""}</div>

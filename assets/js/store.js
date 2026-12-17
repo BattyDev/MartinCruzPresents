@@ -1,4 +1,4 @@
-const key = "mcp-demo-state-v9";
+const key = "mcp-demo-state-v10";
 let defaults,
   state,
   memoryOnly = false;
@@ -66,7 +66,7 @@ function read() {
   }
 }
 export const ready = fetch(
-  new URL("../../data/defaults.json?v=9", import.meta.url),
+  new URL("../../data/defaults.json?v=10", import.meta.url),
   { cache: "no-cache" },
 )
   .then((response) => {

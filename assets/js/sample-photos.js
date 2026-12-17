@@ -1,4 +1,24 @@
 export const descriptions = {
+  "assets/img/marty/ig-show-01.jpg":
+    "Live concert photography — performer on stage",
+  "assets/img/marty/ig-show-02.jpg":
+    "Live concert editorial collage — layered double exposure on stage",
+  "assets/img/marty/ig-show-03.jpg":
+    "Live concert photography — red-lit stage performance",
+  "assets/img/marty/ig-show-04.jpg":
+    "Live concert photography — packed crowd and stage collage",
+  "assets/img/marty/ig-show-05.jpg":
+    "Live concert photography — dramatic stage lighting beams",
+  "assets/img/marty/ig-show-06.jpg":
+    "Live concert photography — hazy stage silhouette",
+  "assets/img/marty/ig-show-07.jpg":
+    "Live concert photography — vocal performance under stage lights",
+  "assets/img/marty/ig-show-08.jpg":
+    "Live concert photography — wide stage crowd moment",
+  "assets/img/marty/ig-show-09.jpg":
+    "Live concert editorial collage — triple-exposure performance",
+  "assets/img/marty/ig-show-10.jpg":
+    "Live concert photography — blue-lit duo performance",
   "assets/img/marty/yt-bw-portrait.jpg":
     "Black and white music video portrait frame",
   "assets/img/marty/yt-night-street.jpg":

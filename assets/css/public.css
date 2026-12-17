@@ -660,12 +660,12 @@ body.mcp-site .gallery-grid {
 }
 body.mcp-site .gallery-grid button {
   margin: 0;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 5;
   border: 1px solid var(--line);
   border-radius: 3px;
 }
 body.mcp-site .gallery-grid img {
-  object-position: 50% 24%;
+  object-position: 50% 25%;
 }
 body.mcp-site .gallery-note {
   margin-top: 12px;
