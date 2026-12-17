@@ -1,0 +1,308 @@
+{
+  "settings": {
+    "businessName": "Martin Cruz Presents",
+    "deliveryDays": 14,
+    "showSwitcher": true
+  },
+  "mode": "manual",
+  "themeId": "studio",
+  "previewDate": "",
+  "themes": [
+    {
+      "id": "studio",
+      "name": "Studio",
+      "emoji": "🎬",
+      "palette": {
+        "bg": "#111116",
+        "surface": "#1c1c24",
+        "text": "#f4f2eb",
+        "accent": "#c9a227",
+        "accentText": "#111116"
+      },
+      "headingFont": "'Palatino Linotype', Georgia, serif",
+      "headline": "Visual stories\nthat move.",
+      "subline": "Video, photo, and GFX from Salem to Boston — and wherever the job takes me.",
+      "cta": "Request a quote",
+      "tagline": "Video · Photo · GFX",
+      "overlay": "",
+      "schedule": { "enabled": false, "start": "", "end": "" },
+      "images": {
+        "hero": "assets/img/samples/camera.webp",
+        "gallery": [
+          "assets/img/samples/valentines.webp",
+          "assets/img/samples/classic.webp",
+          "assets/img/samples/halloween.webp",
+          "assets/img/samples/summer.webp",
+          "assets/img/samples/milestone.webp",
+          "assets/img/samples/fall.webp"
+        ]
+      }
+    },
+    {
+      "id": "events",
+      "name": "Events + Shoots",
+      "emoji": "✨",
+      "palette": {
+        "bg": "#14181c",
+        "surface": "#1f262d",
+        "text": "#f8f6f0",
+        "accent": "#3d8bfd",
+        "accentText": "#0d1117"
+      },
+      "headingFont": "'Palatino Linotype', Georgia, serif",
+      "headline": "Every frame\ncounts.",
+      "subline": "Corporate events, private celebrations, and brand shoots — photo and video together.",
+      "cta": "Book event coverage",
+      "tagline": "Events & brand shoots",
+      "overlay": "",
+      "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
+      "images": {
+        "hero": "assets/img/packages/extended.webp",
+        "gallery": [
+          "assets/img/packages/family.webp",
+          "assets/img/samples/thanksgiving.webp",
+          "assets/img/samples/spring.webp",
+          "assets/img/samples/classic.webp",
+          "assets/img/packages/mini.webp",
+          "assets/img/samples/milestone.webp"
+        ]
+      }
+    },
+    {
+      "id": "nightlife",
+      "name": "Nightlife",
+      "emoji": "🌃",
+      "palette": {
+        "bg": "#0d0d12",
+        "surface": "#181820",
+        "text": "#f0ece4",
+        "accent": "#e85d75",
+        "accentText": "#1a0a0e"
+      },
+      "headingFont": "'Palatino Linotype', Georgia, serif",
+      "headline": "Lights up.\nCameras on.",
+      "subline": "Clubs, concerts, and after-dark energy — the world that built the brand.",
+      "cta": "Inquire for nightlife",
+      "tagline": "Nightlife & concerts",
+      "overlay": "",
+      "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
+      "images": {
+        "hero": "assets/img/samples/halloween.webp",
+        "gallery": [
+          "assets/img/samples/valentines.webp",
+          "assets/img/samples/summer.webp",
+          "assets/img/samples/halloween.webp",
+          "assets/img/samples/christmas.webp",
+          "assets/img/samples/fall.webp",
+          "assets/img/samples/classic.webp"
+        ]
+      }
+    },
+    {
+      "id": "music",
+      "name": "Music videos",
+      "emoji": "🎵",
+      "palette": {
+        "bg": "#121418",
+        "surface": "#1a1f26",
+        "text": "#eef2f6",
+        "accent": "#7b5cff",
+        "accentText": "#ffffff"
+      },
+      "headingFont": "'Palatino Linotype', Georgia, serif",
+      "headline": "Sound meets\npicture.",
+      "subline": "Music videos, BTS, and artist content — built for timelines and premieres.",
+      "cta": "Start a video project",
+      "tagline": "Music & artist content",
+      "overlay": "",
+      "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
+      "images": {
+        "hero": "assets/img/samples/milestone.webp",
+        "gallery": [
+          "assets/img/samples/classic.webp",
+          "assets/img/samples/valentines.webp",
+          "assets/img/samples/summer.webp",
+          "assets/img/samples/camera.webp",
+          "assets/img/samples/spring.webp",
+          "assets/img/samples/fall.webp"
+        ]
+      }
+    }
+  ],
+  "packages": [
+    {
+      "id": "photo-coverage",
+      "name": "Photo coverage",
+      "price": 200,
+      "description": "Event, portrait, or nightlife photography with a defined deliverable set.",
+      "includes": [
+        "1 hour included on site",
+        "$50 per additional hour",
+        "Edited selects for web and social",
+        "Personal / commercial use as agreed"
+      ],
+      "visible": true,
+      "featured": false,
+      "unit": ""
+    },
+    {
+      "id": "video-production",
+      "name": "Video production",
+      "price": 400,
+      "pricePrefix": "Starting at",
+      "description": "Highlight reels, music videos, BTS, or promotional edits.",
+      "includes": [
+        "2 hours included on site",
+        "$150 per additional hour",
+        "Edited master for agreed platforms",
+        "Consult on creative direction"
+      ],
+      "visible": true,
+      "featured": true,
+      "unit": ""
+    },
+    {
+      "id": "gfx-promo",
+      "name": "GFX & promo art",
+      "price": 100,
+      "pricePrefix": "From",
+      "description": "Flyers, social tiles, and light 3D/promo artwork for releases and events.",
+      "includes": [
+        "Scope agreed per project",
+        "Typical range $50–$150 for simple flyers",
+        "Print and web-ready exports",
+        "Revisions as outlined in contract"
+      ],
+      "visible": true,
+      "featured": false,
+      "unit": ""
+    }
+  ],
+  "clients": [
+    {
+      "id": "sample-arena",
+      "name": "Sample Client — Arena night (fictional)",
+      "email": "production@example.com",
+      "phone": "(978) 555-0101",
+      "date": "2026-11-15",
+      "time": "18:00",
+      "location": "TD Garden — courtside media row (sample)",
+      "packageId": "video-production",
+      "deposit": 200,
+      "notes": "Sample sports arena reel. Two-camera feel, turnaround for social within 48 hours. Watermark for approval round only.",
+      "status": "Draft",
+      "timeline": [{ "label": "Created", "at": "2026-11-19T12:00:00Z" }],
+      "snapshot": {
+        "packageName": "Video production",
+        "includes": "2 hours included on site, $150 per additional hour, edited master",
+        "price": 400,
+        "saleNote": "",
+        "business": "Martin Cruz Presents",
+        "delivery": 14
+      },
+      "contractDate": "2026-11-19T12:00:00Z"
+    },
+    {
+      "id": "sample-label",
+      "name": "Sample Client — Indie label release",
+      "email": "ar@example-label.com",
+      "phone": "(978) 555-0102",
+      "date": "2026-11-20",
+      "time": "14:00",
+      "location": "Salem studio — sample location",
+      "packageId": "video-production",
+      "deposit": 200,
+      "notes": "Music video sample brief. Artist performance + BTS for TikTok. Reference reel linked in notes.",
+      "status": "Sent",
+      "timeline": [
+        { "label": "Created", "at": "2026-11-19T12:00:00Z" },
+        { "label": "Sent", "at": "2026-11-19T13:00:00Z" }
+      ],
+      "snapshot": {
+        "packageName": "Video production",
+        "includes": "2 hours included on site, $150 per additional hour, edited master",
+        "price": 400,
+        "saleNote": "",
+        "business": "Martin Cruz Presents",
+        "delivery": 14
+      },
+      "contractDate": "2026-11-19T12:00:00Z"
+    },
+    {
+      "id": "sample-nightlife",
+      "name": "Sample Client — Nightlife promo",
+      "email": "booking@example-club.com",
+      "phone": "(978) 555-0103",
+      "date": "2026-11-22",
+      "time": "22:00",
+      "location": "House of Blues Boston — sample",
+      "packageId": "photo-coverage",
+      "deposit": 100,
+      "notes": "Photo pass for DJ set. Deliver 25 selects by noon next day. No flash during performance.",
+      "status": "Viewed",
+      "timeline": [
+        { "label": "Created", "at": "2026-11-19T12:00:00Z" },
+        { "label": "Sent", "at": "2026-11-19T13:00:00Z" },
+        { "label": "Viewed", "at": "2026-11-19T14:00:00Z" }
+      ],
+      "snapshot": {
+        "packageName": "Photo coverage",
+        "includes": "1 hour included, $50 per additional hour, edited selects",
+        "price": 200,
+        "saleNote": "",
+        "business": "Martin Cruz Presents",
+        "delivery": 14
+      },
+      "contractDate": "2026-11-19T12:00:00Z"
+    },
+    {
+      "id": "sample-gfx",
+      "name": "Sample Client — Release flyer",
+      "email": "artist.mgmt@example.com",
+      "phone": "(978) 555-0104",
+      "date": "2026-11-25",
+      "time": "12:00",
+      "location": "Remote / email delivery",
+      "packageId": "gfx-promo",
+      "deposit": 50,
+      "notes": "Single-date show flyer + IG story format. Brand colors provided by client.",
+      "status": "Signed",
+      "timeline": [
+        { "label": "Created", "at": "2026-11-19T12:00:00Z" },
+        { "label": "Sent", "at": "2026-11-19T13:00:00Z" },
+        { "label": "Viewed", "at": "2026-11-19T14:00:00Z" },
+        { "label": "Signed", "at": "2026-11-19T15:00:00Z" }
+      ],
+      "signedRecord": {
+        "browser": "Demo browser",
+        "name": "Sample Manager",
+        "at": "2026-11-19T15:00:00Z"
+      },
+      "snapshot": {
+        "packageName": "GFX & promo art",
+        "includes": "Flyer and social tile, print and web exports",
+        "price": 100,
+        "saleNote": "",
+        "business": "Martin Cruz Presents",
+        "delivery": 14
+      },
+      "contractDate": "2026-11-19T12:00:00Z"
+    }
+  ],
+  "activity": [
+    {
+      "text": "Studio theme made live",
+      "at": "2026-11-21T17:00:00Z"
+    },
+    {
+      "text": "Sample services added",
+      "at": "2026-11-20T14:00:00Z"
+    },
+    {
+      "text": "Martin Cruz Presents demo created",
+      "at": "2026-11-19T12:00:00Z"
+    }
+  ],
+  "outbox": [],
+  "sale": null
+}
