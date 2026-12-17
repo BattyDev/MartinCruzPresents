@@ -1,12 +1,18 @@
 export const descriptions = {
+  "assets/img/marty/logo.jpg":
+    "Martin Cruz Presents — highlight reel cover on @martincruzpresents",
+  "assets/img/marty/profile.jpg":
+    "Portrait of Martin Cruz from @martincruzpresents",
+  "assets/img/marty/bts-camera.jpg":
+    "Martin Cruz holding his camera on an event shoot",
   "assets/img/marty/hero-reel.jpg":
-    "Still from Martin Cruz’s highlight reel on @martincruzpresents",
+    "Still from @martincruzpresents",
   "assets/img/marty/gallery-1.jpg": "Work from @martincruzpresents",
-  "assets/img/marty/gallery-2.jpg": "Work from @martincruzpresents",
+  "assets/img/marty/gallery-2.jpg": "Portrait of Martin Cruz",
   "assets/img/marty/gallery-3.jpg": "Work from @martincruzpresents",
   "assets/img/marty/gallery-4.jpg": "Work from @martincruzpresents",
-  "assets/img/marty/gallery-5.jpg": "Work from @martincruzpresents",
-  "assets/img/marty/gallery-6.jpg": "Work from @martincruzpresents",
+  "assets/img/marty/gallery-5.jpg": "Private event photography by Martin Cruz",
+  "assets/img/marty/gallery-6.jpg": "Wedding photography by Martin Cruz",
   "assets/img/packages/mini.webp":
     "A smiling child sitting barefoot on a wooden stool",
   "assets/img/packages/family.webp":

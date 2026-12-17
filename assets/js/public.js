@@ -20,12 +20,13 @@ let override = new URLSearchParams(location.search).get("preview"),
   galleryKey = "",
   lastTick = "";
 function showPhoto(index) {
-  photoIndex = (index + 6) % 6;
-  $("light-photo").src = current.images.gallery[photoIndex];
+  const list = current.images.gallery;
+  if (!list.length) return;
+  photoIndex = ((index % list.length) + list.length) % list.length;
+  $("light-photo").src = list[photoIndex];
   $("light-photo").alt =
-    descriptions[current.images.gallery[photoIndex]] ||
-    current.name + " session photograph";
-  $("light-count").textContent = photoIndex + 1 + " / 6";
+    descriptions[list[photoIndex]] || current.name + " photograph";
+  $("light-count").textContent = photoIndex + 1 + " / " + list.length;
 }
 function render() {
   const s = get();
@@ -42,7 +43,13 @@ function render() {
     : brand;
   const brandSuffix = document.querySelector(".brand small");
   if (brandSuffix && suffix) brandSuffix.textContent = suffix[1];
-  $("gallery-theme").textContent = current.name;
+  const heroImg = $("hero-img");
+  if (heroImg && current.images.hero) {
+    heroImg.src = current.images.hero;
+    heroImg.alt = "";
+  }
+  const galleryTheme = $("gallery-theme");
+  if (galleryTheme) galleryTheme.textContent = current.name;
   const key = JSON.stringify(current.images.gallery);
   if (key !== galleryKey) {
     galleryKey = key;
@@ -53,7 +60,7 @@ function render() {
           (i + 1) +
           " · " +
           esc(descriptions[src] || current.name) +
-          '"><img loading="lazy" src="' +
+          '"><img src="' +
           esc(src) +
           '" alt="' +
           esc(descriptions[src] || current.name + " session photograph") +
@@ -119,16 +126,18 @@ function render() {
   const packagesVisible = s.packages.filter((p) => p.visible);
   const rateLine = (id, label) => {
     const p = packagesVisible.find((x) => x.id === id);
-    if (!p) return "";
-    return label + " " + priceLabel(p, s);
+    if (!p || p.quoteOnly) return "";
+    const amount = money(quote(p, s).price);
+    return p.pricePrefix
+      ? label + " from " + amount
+      : label + " " + amount;
   };
   const rates = $("hero-rates");
   if (rates) {
     const bits = [
-      rateLine("photo-coverage", "Photo from"),
-      rateLine("video-production", "Video from"),
-      rateLine("gfx-promo", "GFX from"),
-      "Custom quote",
+      rateLine("photo-coverage", "Photo"),
+      rateLine("video-production", "Video"),
+      rateLine("gfx-promo", "GFX"),
     ].filter(Boolean);
     rates.innerHTML = bits
       .map(
@@ -141,18 +150,10 @@ function render() {
       .join("");
   }
   const contact = s.settings.contact;
-  const mail = $("hero-email");
-  if (contact && mail) {
-    mail.href = "mailto:" + encodeURIComponent(contact.email);
-  }
   const ig = $("hero-ig");
   if (contact && ig) {
     ig.href =
       "https://www.instagram.com/" + encodeURIComponent(contact.instagram) + "/";
-  }
-  const call = $("mobile-call");
-  if (contact && call) {
-    call.href = "tel:" + contact.phone.replace(/\D/g, "");
   }
   const facts = $("contact-facts");
   if (contact && facts) {

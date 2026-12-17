@@ -11,7 +11,7 @@
     }
   },
   "mode": "manual",
-  "themeId": "nightlife",
+  "themeId": "studio",
   "previewDate": "",
   "themes": [
     {
@@ -19,28 +19,26 @@
       "name": "Studio",
       "emoji": "🎬",
       "palette": {
-        "bg": "#111116",
-        "surface": "#1c1c24",
-        "text": "#f4f2eb",
-        "accent": "#c9a227",
-        "accentText": "#111116"
+        "bg": "#09090b",
+        "surface": "#121215",
+        "text": "#f4f3ef",
+        "accent": "#f4f3ef",
+        "accentText": "#09090b"
       },
       "headingFont": "'IBM Plex Sans', sans-serif",
       "headline": "Just a cameraman.",
-      "subline": "Video, photo, and GFX — Salem & Boston, international when the job needs it.",
-      "cta": "Email for a quote",
+      "subline": "Salem & Boston — events, nightlife, and artists. Available to travel.",
+      "cta": "Book a shoot",
       "tagline": "Video · Photo · GFX",
       "overlay": "",
       "schedule": { "enabled": false, "start": "", "end": "" },
       "images": {
-        "hero": "assets/img/marty/hero-reel.jpg",
+        "hero": "assets/img/marty/profile.jpg",
         "gallery": [
-          "assets/img/marty/gallery-1.jpg",
-          "assets/img/marty/gallery-2.jpg",
-          "assets/img/marty/gallery-3.jpg",
-          "assets/img/marty/gallery-4.jpg",
-          "assets/img/marty/gallery-5.jpg",
-          "assets/img/marty/gallery-6.jpg"
+          "assets/img/marty/logo.jpg",
+          "assets/img/marty/bts-camera.jpg",
+          "assets/img/marty/gallery-6.jpg",
+          "assets/img/marty/gallery-5.jpg"
         ]
       }
     },
@@ -49,28 +47,26 @@
       "name": "Events + Shoots",
       "emoji": "✨",
       "palette": {
-        "bg": "#14181c",
-        "surface": "#1f262d",
-        "text": "#f8f6f0",
-        "accent": "#3d8bfd",
-        "accentText": "#0d1117"
+        "bg": "#0b0d0f",
+        "surface": "#14181c",
+        "text": "#f4f3ef",
+        "accent": "#d6d3cb",
+        "accentText": "#0b0d0f"
       },
       "headingFont": "'IBM Plex Sans', sans-serif",
       "headline": "Events and brand shoots.",
       "subline": "One contact for photo and video — corporate, private, and on-location.",
-      "cta": "Email for a quote",
+      "cta": "Book a shoot",
       "tagline": "Events & brand shoots",
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
       "images": {
-        "hero": "assets/img/marty/gallery-4.jpg",
+        "hero": "assets/img/marty/profile.jpg",
         "gallery": [
-          "assets/img/marty/gallery-2.jpg",
-          "assets/img/marty/gallery-3.jpg",
-          "assets/img/marty/gallery-5.jpg",
-          "assets/img/marty/gallery-1.jpg",
+          "assets/img/marty/bts-camera.jpg",
           "assets/img/marty/gallery-6.jpg",
-          "assets/img/marty/hero-reel.jpg"
+          "assets/img/marty/gallery-5.jpg",
+          "assets/img/marty/logo.jpg"
         ]
       }
     },
@@ -79,28 +75,26 @@
       "name": "Nightlife",
       "emoji": "🌃",
       "palette": {
-        "bg": "#0d0d12",
-        "surface": "#181820",
-        "text": "#f0ece4",
-        "accent": "#e85d75",
-        "accentText": "#1a0a0e"
+        "bg": "#08080a",
+        "surface": "#111114",
+        "text": "#f2efe9",
+        "accent": "#d97757",
+        "accentText": "#08080a"
       },
       "headingFont": "'IBM Plex Sans', sans-serif",
       "headline": "Nightlife and live shows.",
-      "subline": "Clubs, concerts, and after-dark — the work people know from the feed.",
-      "cta": "Email for a quote",
+      "subline": "Clubs, concerts, and after-dark — Boston and beyond.",
+      "cta": "Book a shoot",
       "tagline": "Nightlife & concerts",
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
       "images": {
-        "hero": "assets/img/marty/gallery-5.jpg",
+        "hero": "assets/img/marty/profile.jpg",
         "gallery": [
+          "assets/img/marty/logo.jpg",
+          "assets/img/marty/bts-camera.jpg",
           "assets/img/marty/gallery-6.jpg",
-          "assets/img/marty/gallery-1.jpg",
-          "assets/img/marty/gallery-3.jpg",
-          "assets/img/marty/gallery-2.jpg",
-          "assets/img/marty/hero-reel.jpg",
-          "assets/img/marty/gallery-4.jpg"
+          "assets/img/marty/gallery-5.jpg"
         ]
       }
     },
@@ -109,28 +103,26 @@
       "name": "Music videos",
       "emoji": "🎵",
       "palette": {
-        "bg": "#121418",
-        "surface": "#1a1f26",
-        "text": "#eef2f6",
-        "accent": "#7b5cff",
-        "accentText": "#ffffff"
+        "bg": "#0a0b0e",
+        "surface": "#13151a",
+        "text": "#f0f2f5",
+        "accent": "#c8b273",
+        "accentText": "#0a0b0e"
       },
       "headingFont": "'IBM Plex Sans', sans-serif",
       "headline": "Music videos and artist content.",
-      "subline": "BTS, promos, and edits built for premieres and social drops.",
-      "cta": "Email for a quote",
+      "subline": "BTS, promos, and edits built for premieres and releases.",
+      "cta": "Book a shoot",
       "tagline": "Music & artist content",
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
       "images": {
-        "hero": "assets/img/marty/gallery-3.jpg",
+        "hero": "assets/img/marty/profile.jpg",
         "gallery": [
-          "assets/img/marty/gallery-4.jpg",
+          "assets/img/marty/logo.jpg",
+          "assets/img/marty/bts-camera.jpg",
           "assets/img/marty/gallery-6.jpg",
-          "assets/img/marty/gallery-5.jpg",
-          "assets/img/marty/gallery-1.jpg",
-          "assets/img/marty/gallery-2.jpg",
-          "assets/img/marty/hero-reel.jpg"
+          "assets/img/marty/gallery-5.jpg"
         ]
       }
     }

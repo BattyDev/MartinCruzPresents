@@ -5,19 +5,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#111116" />
+    <meta name="theme-color" content="#09090b" />
     <title>Martin Cruz Presents · Video · Photo · GFX</title>
-    <link rel="icon" href="assets/img/favicon.svg" />
+    <link rel="icon" href="assets/img/marty/logo-mark.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/themes.css" />
-    <link rel="stylesheet" href="assets/css/public.css" />
-    <script type="module" src="assets/js/public.js"></script>
+    <link rel="stylesheet" href="assets/css/base.css?v=5" />
+    <link rel="stylesheet" href="assets/css/themes.css?v=5" />
+    <link rel="stylesheet" href="assets/css/public.css?v=5" />
+    <script type="module" src="assets/js/public.js?v=5"></script>
   </head>
   <body class="mcp-site">
     <a class="skip" href="#main">Skip to content</a>
@@ -25,15 +25,20 @@
     <header class="public-header">
       <div class="header-inner">
         <a href="#main" class="brand"
-          ><span class="logo-slot">M C</span
+          ><span class="logo-slot"
+            ><img
+              src="assets/img/marty/logo-mark.png"
+              width="38"
+              height="38"
+              alt="" /></span
           ><span
             ><span class="studio-name">Martin Cruz</span
             ><small>Presents</small></span
           ></a
         >
         <nav id="main-nav" aria-label="Site navigation">
-          <a href="#gallery">Work</a><a href="#about">About</a
-          ><a href="#packages">Services</a
+          <a href="#gallery">Work</a><a href="#packages">Rates</a
+          ><a href="#about">About</a
           ><a class="book-nav" href="#inquiry">Contact</a>
         </nav>
         <button
@@ -50,39 +55,18 @@
     </header>
     <main id="main">
       <section class="hero">
-        <div class="wrap hero-show">
-          <div class="hero-player">
-            <iframe
-              title="Martin Cruz — video playlist"
-              src="https://www.youtube.com/embed/videoseries?list=PLx4mPfX0LTD28hpDmz2Pvu2o6jyimMeXI"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
-          </div>
-          <p class="hero-video-meta">
-            <a
-              id="hero-reel-link"
-              href="https://www.instagram.com/martincruzpresents/reel/DWHL38pirk4/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Latest reel on Instagram</a
-            >
-            ·
-            <a
-              href="https://www.youtube.com/playlist?list=PLx4mPfX0LTD28hpDmz2Pvu2o6jyimMeXI"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Full playlist</a
-            >
-          </p>
-        </div>
+        <img
+          id="hero-img"
+          class="hero-bg"
+          src="assets/img/marty/profile.jpg"
+          alt=""
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
         <div class="wrap hero-intro">
           <p class="hero-tag" id="tagline">Video · Photo · GFX</p>
           <h1 id="headline">Just a cameraman.</h1>
           <p id="subline">
-            Video, photo, and GFX — Salem &amp; Boston, international when the
-            job needs it.
+            Video, photo, and GFX — Salem &amp; Boston, available to travel.
           </p>
           <p class="hero-rates" id="hero-rates" aria-label="Starting rates"></p>
           <div class="hero-actions">
@@ -94,11 +78,40 @@
               rel="noopener noreferrer"
               >DM on Instagram</a
             >
-            <a class="btn" id="hero-email" href="#inquiry"
-              ><span id="cta">Email for a quote</span></a
+            <a
+              class="btn hero-secondary"
+              id="hero-email"
+              href="#inquiry"
+              ><span id="cta">Book a shoot</span></a
             >
           </div>
         </div>
+      </section>
+      <section id="gallery" class="wrap section gallery-section">
+        <div class="section-head">
+          <h2 class="section-label">Work</h2>
+          <p class="gallery-links">
+            <a
+              href="https://www.instagram.com/martincruzpresents/reel/DWHL38pirk4/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Watch reel on Instagram</a
+            >
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://www.youtube.com/playlist?list=PLx4mPfX0LTD28hpDmz2Pvu2o6jyimMeXI"
+              target="_blank"
+              rel="noopener noreferrer"
+              >YouTube playlist</a
+            >
+          </p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <p class="gallery-note">
+          <span id="gallery-theme">Studio</span> selects from
+          @martincruzpresents · full portfolio drops coming soon.
+          <a href="photo-credits.html">Credits</a>
+        </p>
       </section>
       <section id="packages" class="wrap section">
         <h2 class="section-label">Rates</h2>
@@ -109,22 +122,13 @@
         </p>
         <div id="package-list" class="package-list"></div>
       </section>
-      <section id="gallery" class="wrap section gallery-section">
-        <h2 class="section-label">Work</h2>
-        <p class="gallery-note">
-          Frames from <span id="gallery-theme">Nightlife</span> ·
-          @martincruzpresents.
-          <a href="photo-credits.html">Credits</a>
-        </p>
-        <div class="gallery-grid" id="gallery-grid"></div>
-      </section>
       <section class="about section" id="about">
         <div class="wrap about-layout">
           <img
             class="portrait"
-            src="assets/img/marty/profile.jpg"
+            src="assets/img/marty/bts-camera.jpg"
             loading="lazy"
-            alt="Martin Cruz"
+            alt="Martin Cruz holding his camera on a shoot"
           />
           <div>
             <h2 class="section-label">About</h2>
@@ -258,16 +262,6 @@
         >
       </div>
     </footer>
-    <aside class="mobile-book" aria-label="Quick contact">
-      <a
-        class="btn primary"
-        href="https://www.instagram.com/martincruzpresents/"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Instagram</a
-      >
-      <a class="btn" id="mobile-call" href="tel:9783941508">Call</a>
-    </aside>
     <button id="theme-switch" class="switcher" hidden>
       <svg class="icon" aria-hidden="true">
         <use href="assets/img/icons.svg#palette"></use>
