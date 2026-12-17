@@ -262,6 +262,14 @@ $("inquiry-form").onsubmit = (e) => {
   $("thanks").hidden = false;
   $("thanks").focus();
 };
+const heroVideo = $("hero-video");
+if (
+  heroVideo &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  heroVideo.pause();
+  heroVideo.removeAttribute("autoplay");
+}
 const reel = $("showreel");
 const reelPlay = $("reel-play");
 if (reel && reelPlay) {
@@ -269,9 +277,16 @@ if (reel && reelPlay) {
     reel.controls = true;
     reel.play();
     reelPlay.hidden = true;
+    if (heroVideo) heroVideo.pause();
   };
   reel.addEventListener("ended", () => {
     reelPlay.hidden = false;
     reel.controls = false;
+    if (
+      heroVideo &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      heroVideo.play().catch(() => {});
+    }
   });
 }

@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Media picker · Martin Cruz Presents</title>
+    <link rel="icon" href="assets/img/marty/logo-mark.png" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #09090b;
+        --surface: #121216;
+        --text: #f4f3ef;
+        --muted: #a1a1aa;
+        --line: #27272a;
+        --work: #22c55e;
+        --about: #38bdf8;
+        --poster: #f59e0b;
+        --skip: #ef4444;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        padding-bottom: 92px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(9, 9, 11, 0.94);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 16px 10px;
+      }
+      .top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        max-width: 1200px;
+        margin: 0 auto 10px;
+      }
+      h1 {
+        font-size: 1.05rem;
+        margin: 0;
+        font-weight: 600;
+      }
+      .back {
+        color: var(--muted);
+        font-size: 0.86rem;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .filters {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .filters::-webkit-scrollbar {
+        display: none;
+      }
+      .filters button {
+        flex: none;
+        background: var(--surface);
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.82rem;
+        cursor: pointer;
+      }
+      .filters button.active {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+        font-weight: 600;
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .intro {
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin: 0 0 18px;
+        max-width: 62ch;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .card.is-skip {
+        opacity: 0.45;
+      }
+      .media {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        background: #000;
+        cursor: zoom-in;
+      }
+      .media img,
+      .media video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .media video {
+        cursor: default;
+      }
+      .badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: rgba(9, 9, 11, 0.84);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 4px;
+        padding: 2px 7px;
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+      .meta {
+        padding: 10px 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+      .title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .file {
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        word-break: break-all;
+      }
+      .tags {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        margin-top: auto;
+      }
+      .tags button {
+        background: #18181b;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 8px 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .tags button[data-role="work"].on {
+        background: var(--work);
+        color: #052e16;
+        border-color: var(--work);
+      }
+      .tags button[data-role="about"].on {
+        background: var(--about);
+        color: #082f49;
+        border-color: var(--about);
+      }
+      .tags button[data-role="poster"].on {
+        background: var(--poster);
+        color: #451a03;
+        border-color: var(--poster);
+      }
+      .tags button[data-role="skip"].on {
+        background: var(--skip);
+        color: #fff;
+        border-color: var(--skip);
+      }
+      .notes-wrap {
+        margin-top: 24px;
+      }
+      .notes-wrap label {
+        display: block;
+        font-size: 0.86rem;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 76px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 10px;
+        font: inherit;
+      }
+      .bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        background: rgba(18, 18, 22, 0.96);
+        border-top: 1px solid var(--line);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .summary {
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .bar-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .bar button {
+        border-radius: 5px;
+        padding: 9px 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        min-height: 40px;
+      }
+      .bar button.primary {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+      }
+      dialog {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        max-width: min(94vw, 680px);
+        width: 100%;
+        padding: 14px;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.86);
+      }
+      dialog img {
+        width: 100%;
+        max-height: 76vh;
+        object-fit: contain;
+        display: block;
+        background: #000;
+      }
+      .dlg-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        gap: 8px;
+      }
+      .dlg-head button {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+      #export-text {
+        min-height: 180px;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="top-row">
+        <h1>Media picker · Martin Cruz</h1>
+        <a class="back" href="./">Back to site</a>
+      </div>
+      <div class="filters" id="filters">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="picked">My picks</button>
+        <button data-filter="live">Currently live</button>
+        <button data-filter="reel">Reel stills (20)</button>
+        <button data-filter="ig">IG grid / portraits</button>
+        <button data-filter="video">Video</button>
+      </div>
+    </header>
+    <main>
+      <p class="intro">
+        Private review sheet (not linked on the site). Tap any image to zoom,
+        then tag it <strong>Work</strong> (gallery), <strong>About</strong>,
+        <strong>Poster</strong> (reel thumbnail), or <strong>Skip</strong>. Your
+        picks save in this browser — tap <strong>Copy picks</strong> at the
+        bottom and paste back into chat.
+      </p>
+      <div class="grid" id="grid"></div>
+      <div class="notes-wrap">
+        <label for="notes">Extra notes (optional)</label>
+        <textarea
+          id="notes"
+          placeholder="e.g. Put the dunk first, use the dark glasses portrait for About, trim the hero loop to start at 13s..."
+        ></textarea>
+      </div>
+    </main>
+    <div class="bar">
+      <div class="summary" id="summary">0 picked</div>
+      <div class="bar-actions">
+        <button type="button" id="reset-btn">Reset</button>
+        <button type="button" class="primary" id="copy-btn">Copy picks</button>
+      </div>
+    </div>
+    <dialog id="zoom-dlg">
+      <div class="dlg-head">
+        <strong id="zoom-title"></strong>
+        <button type="button" id="zoom-close" aria-label="Close">×</button>
+      </div>
+      <img id="zoom-img" alt="" />
+    </dialog>
+    <dialog id="export-dlg">
+      <div class="dlg-head">
+        <strong>Copy &amp; paste this back to chat</strong>
+        <button type="button" id="export-close" aria-label="Close">×</button>
+      </div>
+      <textarea id="export-text" readonly></textarea>
+    </dialog>
+    <script>
+      const items = [
+        // Videos
+        {
+          id: "hero-loop.mp4",
+          src: "assets/video/hero-loop.mp4",
+          type: "video",
+          group: "video",
+          label: "Hero loop (20s, muted, 1.4 MB)",
+          live: "Hero bg",
+          muted: true,
+        },
+        {
+          id: "showreel.mp4",
+          src: "assets/video/showreel.mp4",
+          type: "video",
+          group: "video",
+          label: "Full reel (51s, audio, 5.3 MB)",
+          live: "Showcase",
+        },
+        // IG grid / portraits (deduplicated)
+        {
+          id: "profile.jpg",
+          src: "assets/img/marty/profile.jpg",
+          group: "ig",
+          label: "Dark flash portrait (orange glasses)",
+          note: "Same file as gallery-2.jpg",
+        },
+        {
+          id: "bts-camera.jpg",
+          src: "assets/img/marty/bts-camera.jpg",
+          group: "ig",
+          label: "Marty holding Sony camera",
+          live: "About",
+        },
+        {
+          id: "logo-mark.png",
+          src: "assets/img/marty/logo-mark.png",
+          group: "ig",
+          label: "Cropped MC logo (transparent)",
+          live: "Header",
+        },
+        {
+          id: "gallery-6.jpg",
+          src: "assets/img/marty/gallery-6.jpg",
+          group: "ig",
+          label: "Outdoor wedding couple",
+        },
+        {
+          id: "gallery-5.jpg",
+          src: "assets/img/marty/gallery-5.jpg",
+          group: "ig",
+          label: "Princess birthday party",
+        },
+        {
+          id: "gallery-3.jpg",
+          src: "assets/img/marty/gallery-3.jpg",
+          group: "ig",
+          label: "Sneaker store (has 2xE logo)",
+        },
+        {
+          id: "gallery-4.jpg",
+          src: "assets/img/marty/gallery-4.jpg",
+          group: "ig",
+          label: "Sneaker store exterior (watermark)",
+        },
+        {
+          id: "gallery-1.jpg",
+          src: "assets/img/marty/gallery-1.jpg",
+          group: "ig",
+          label: "Dinner meme (caption text)",
+        },
+        // 20 reel stills
+        ...[
+          [3, "Ocean wave over logo", ""],
+          [8, "Reel frame 0:08", ""],
+          [9, "Arena dunk (work-arena)", "Work #1"],
+          [11, "Rooftop skyline", ""],
+          [13, "Editorial red roses (work-editorial)", "Work #4"],
+          [15, "Car mirror reflection", ""],
+          [17, "Red-lit music video (work-music)", "Work #3"],
+          [19, "Red camo studio flash", ""],
+          [21, "3D island GFX (work-gfx)", "Work #5"],
+          [23, "3D concert stage text", ""],
+          [25, "Concert crowd behind stage (poster)", "Poster"],
+          [27, "Live singer on stage (work-concert)", "Work #2"],
+          [29, "Matte black sports car", ""],
+          [31, "Reel frame 0:31", ""],
+          [33, "Palm-lined resort (work-drone)", "Work #6"],
+          [35, "Boat champagne pop", ""],
+          [37, "Red-lit ski mask", ""],
+          [40, "Blue club performance", ""],
+          [44, "Reel frame 0:44", ""],
+          [46, "Desert / sunset aerial", ""],
+        ].map(([ts, label, live]) => {
+          const pad = String(ts).padStart(2, "0");
+          return {
+            id: `reel-${pad}s.jpg`,
+            src: `assets/img/marty/picks/reel-${pad}s.jpg`,
+            group: "reel",
+            label: `${pad}s — ${label}`,
+            live,
+          };
+        }),
+      ];
+
+      const KEY = "mcp-media-picks-v1";
+      let state = { picks: {}, notes: "" };
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+        if (saved.picks) state.picks = saved.picks;
+        if (saved.notes) state.notes = saved.notes;
+      } catch {}
+
+      let filter = "all";
+      const grid = document.getElementById("grid");
+      const summary = document.getElementById("summary");
+      const notesEl = document.getElementById("notes");
+      notesEl.value = state.notes;
+      notesEl.oninput = () => {
+        state.notes = notesEl.value;
+        save();
+      };
+
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } catch {}
+        updateSummary();
+      }
+
+      function updateSummary() {
+        const counts = { work: 0, about: 0, poster: 0, skip: 0 };
+        for (const r of Object.values(state.picks)) {
+          if (counts[r] !== undefined) counts[r]++;
+        }
+        const parts = [];
+        if (counts.work) parts.push(`${counts.work} Work`);
+        if (counts.about) parts.push(`${counts.about} About`);
+        if (counts.poster) parts.push(`${counts.poster} Poster`);
+        if (counts.skip) parts.push(`${counts.skip} Skip`);
+        summary.textContent = parts.length ? parts.join(" · ") : "0 picked";
+      }
+
+      function render() {
+        const list = items.filter((it) => {
+          if (filter === "all") return true;
+          if (filter === "live") return Boolean(it.live);
+          if (filter === "picked")
+            return state.picks[it.id] && state.picks[it.id] !== "skip";
+          return it.group === filter;
+        });
+        grid.innerHTML = list
+          .map((it) => {
+            const role = state.picks[it.id] || "";
+            const media =
+              it.type === "video"
+                ? `<video src="${it.src}" controls playsinline ${it.muted ? "muted" : ""} preload="metadata"></video>`
+                : `<img src="${it.src}" loading="lazy" alt="${it.label}" data-zoom="${it.id}">`;
+            const tags =
+              it.type === "video"
+                ? ""
+                : `<div class="tags">
+                    <button type="button" data-id="${it.id}" data-role="work" class="${role === "work" ? "on" : ""}">Work</button>
+                    <button type="button" data-id="${it.id}" data-role="about" class="${role === "about" ? "on" : ""}">About</button>
+                    <button type="button" data-id="${it.id}" data-role="poster" class="${role === "poster" ? "on" : ""}">Poster</button>
+                    <button type="button" data-id="${it.id}" data-role="skip" class="${role === "skip" ? "on" : ""}">Skip</button>
+                  </div>`;
+            return `<article class="card ${role === "skip" ? "is-skip" : ""}">
+              <div class="media">${media}${it.live ? `<span class="badge">Live: ${it.live}</span>` : ""}</div>
+              <div class="meta">
+                <div class="title">${it.label}</div>
+                <div class="file">${it.id}${it.note ? " · " + it.note : ""}</div>
+                ${tags}
+              </div>
+            </article>`;
+          })
+          .join("");
+        updateSummary();
+      }
+
+      grid.onclick = (e) => {
+        const btn = e.target.closest("button[data-role]");
+        if (btn) {
+          const { id, role } = btn.dataset;
+          if (state.picks[id] === role) delete state.picks[id];
+          else state.picks[id] = role;
+          save();
+          render();
+          return;
+        }
+        const img = e.target.closest("img[data-zoom]");
+        if (img) {
+          const it = items.find((x) => x.id === img.dataset.zoom);
+          if (!it) return;
+          document.getElementById("zoom-title").textContent = it.label;
+          document.getElementById("zoom-img").src = it.src;
+          document.getElementById("zoom-dlg").showModal();
+        }
+      };
+
+      document.getElementById("filters").onclick = (e) => {
+        const b = e.target.closest("button[data-filter]");
+        if (!b) return;
+        filter = b.dataset.filter;
+        document
+          .querySelectorAll("#filters button")
+          .forEach((x) => x.classList.toggle("active", x === b));
+        render();
+      };
+
+      document.getElementById("reset-btn").onclick = () => {
+        if (!confirm("Clear all picks?")) return;
+        state = { picks: {}, notes: "" };
+        notesEl.value = "";
+        save();
+        render();
+      };
+
+      function buildExport() {
+        const byRole = { work: [], about: [], poster: [], skip: [] };
+        for (const it of items) {
+          const r = state.picks[it.id];
+          if (r && byRole[r]) byRole[r].push(it.id);
+        }
+        const lines = ["Martin Cruz media picks:"];
+        if (byRole.work.length) lines.push("Work: " + byRole.work.join(", "));
+        if (byRole.about.length)
+          lines.push("About: " + byRole.about.join(", "));
+        if (byRole.poster.length)
+          lines.push("Poster: " + byRole.poster.join(", "));
+        if (byRole.skip.length) lines.push("Skip: " + byRole.skip.join(", "));
+        if (state.notes.trim()) lines.push("Notes: " + state.notes.trim());
+        return lines.join("\n");
+      }
+
+      document.getElementById("copy-btn").onclick = async () => {
+        const text = buildExport();
+        const btn = document.getElementById("copy-btn");
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy picks"), 1800);
+        } catch {
+          document.getElementById("export-text").value = text;
+          document.getElementById("export-dlg").showModal();
+        }
+      };
+
+      document.getElementById("zoom-close").onclick = () =>
+        document.getElementById("zoom-dlg").close();
+      document.getElementById("export-close").onclick = () =>
+        document.getElementById("export-dlg").close();
+
+      render();
+    </script>
+  </body>
+</html>

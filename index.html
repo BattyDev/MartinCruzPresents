@@ -14,10 +14,10 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/base.css?v=8" />
-    <link rel="stylesheet" href="assets/css/themes.css?v=8" />
-    <link rel="stylesheet" href="assets/css/public.css?v=8" />
-    <script type="module" src="assets/js/public.js?v=8"></script>
+    <link rel="stylesheet" href="assets/css/base.css?v=9" />
+    <link rel="stylesheet" href="assets/css/themes.css?v=9" />
+    <link rel="stylesheet" href="assets/css/public.css?v=9" />
+    <script type="module" src="assets/js/public.js?v=9"></script>
   </head>
   <body class="mcp-site">
     <a class="skip" href="#main">Skip to content</a>
@@ -55,12 +55,18 @@
     </header>
     <main id="main">
       <section class="hero">
-        <img
-          id="hero-img"
+        <video
+          id="hero-video"
           class="hero-bg"
-          src="assets/img/marty/profile.jpg"
-          alt=""
-        />
+          src="assets/video/hero-loop.mp4"
+          poster="assets/img/marty/reel-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+        ></video>
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="wrap hero-intro">
           <p class="hero-tag" id="tagline">
@@ -81,7 +87,7 @@
               rel="noopener noreferrer"
               >DM on Instagram</a
             >
-            <a class="btn hero-secondary" href="#reel">Watch reel</a>
+            <a class="btn hero-secondary" href="#reel">Play with sound</a>
           </div>
         </div>
       </section>
