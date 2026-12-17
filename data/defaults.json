@@ -26,10 +26,10 @@
         "accentText": "#09090b"
       },
       "headingFont": "'IBM Plex Sans', sans-serif",
-      "headline": "Just a cameraman.",
-      "subline": "Salem & Boston — events, nightlife, and artists. Available to travel.",
+      "headline": "Video, photo, and graphics.",
+      "subline": "Nightlife, live concerts, arenas, and events — one contact from shoot to final cut.",
       "cta": "Book a shoot",
-      "tagline": "Video · Photo · GFX",
+      "tagline": "Salem & Boston · available to travel",
       "overlay": "",
       "schedule": { "enabled": false, "start": "", "end": "" },
       "images": {
@@ -69,7 +69,7 @@
           "assets/img/marty/gallery-6.jpg",
           "assets/img/marty/work-stage.jpg",
           "assets/img/marty/work-arena.jpg",
-          "assets/img/marty/bts-camera.jpg",
+          "assets/img/marty/work-concert.jpg",
           "assets/img/marty/work-editorial.jpg"
         ]
       }

@@ -1,4 +1,4 @@
-const key = "mcp-demo-state-v7";
+const key = "mcp-demo-state-v8";
 let defaults,
   state,
   memoryOnly = false;
@@ -65,7 +65,10 @@ function read() {
     return state || structuredClone(defaults);
   }
 }
-export const ready = fetch(new URL("../../data/defaults.json", import.meta.url))
+export const ready = fetch(
+  new URL("../../data/defaults.json?v=8", import.meta.url),
+  { cache: "no-cache" },
+)
   .then((response) => {
     if (!response.ok) throw new Error("Could not load studio settings");
     return response.json();
