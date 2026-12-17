@@ -152,10 +152,30 @@ function render() {
       .join("");
   }
   const contact = s.settings.contact;
+  const igUrl = contact?.instagram
+    ? "https://www.instagram.com/" + encodeURIComponent(contact.instagram) + "/"
+    : "";
   const ig = $("hero-ig");
-  if (contact && ig) {
-    ig.href =
-      "https://www.instagram.com/" + encodeURIComponent(contact.instagram) + "/";
+  if (igUrl && ig) ig.href = igUrl;
+  if (igUrl) {
+    document.querySelectorAll("[data-ig-link]").forEach((a) => (a.href = igUrl));
+  }
+  const links = s.settings.links || {};
+  if (links.reel) {
+    document
+      .querySelectorAll("[data-reel-link]")
+      .forEach((a) => (a.href = links.reel));
+  }
+  if (links.youtube) {
+    document
+      .querySelectorAll("[data-yt-link]")
+      .forEach((a) => (a.href = links.youtube));
+  }
+  const aboutCopy = $("about-copy");
+  if (aboutCopy && Array.isArray(s.settings.about) && s.settings.about.length) {
+    aboutCopy.innerHTML = s.settings.about
+      .map((p) => "<p>" + esc(p) + "</p>")
+      .join("");
   }
   const facts = $("contact-facts");
   if (contact && facts) {

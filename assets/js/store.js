@@ -1,4 +1,4 @@
-const key = "mcp-demo-state-v10";
+const key = "mcp-demo-state-v11";
 let defaults,
   state,
   memoryOnly = false;
@@ -51,6 +51,17 @@ function read() {
       settings: {
         ...defaults.settings,
         ...saved?.settings,
+        contact: {
+          ...defaults.settings.contact,
+          ...saved?.settings?.contact,
+        },
+        links: {
+          ...defaults.settings.links,
+          ...saved?.settings?.links,
+        },
+        about: Array.isArray(saved?.settings?.about) && saved.settings.about.length
+          ? saved.settings.about
+          : defaults.settings.about,
         businessName: [
           "[Lauren's Studio Name] Photography",
           "Lauren’s Studio Photography",
@@ -66,7 +77,7 @@ function read() {
   }
 }
 export const ready = fetch(
-  new URL("../../data/defaults.json?v=10", import.meta.url),
+  new URL("../../data/defaults.json?v=11", import.meta.url),
   { cache: "no-cache" },
 )
   .then((response) => {

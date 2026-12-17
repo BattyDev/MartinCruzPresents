@@ -4,7 +4,16 @@ import { money, quote } from "./pricing.js";
 
 const now = () => new Date().toISOString();
 const uid = () => crypto.randomUUID();
-export const statuses = ["Lead", "Draft", "Sent", "Viewed", "Signed"];
+export const statuses = [
+  "Lead",
+  "Draft",
+  "Sent",
+  "Viewed",
+  "Signed",
+  "Booked",
+  "Delivered",
+  "Cancelled",
+];
 export const findClient = (id) =>
   get().clients.find((client) => client.id === id);
 export const signingLink = (id) => {
@@ -24,7 +33,7 @@ export function dateLabel(value, withTime = false) {
   });
 }
 
-export function makeSnapshot(packageId, customPrice = null) {
+export function makeSnapshot(packageId, customPrice = null, deliveryDays = null) {
   const state = get();
   const pkg = state.packages.find((item) => item.id === packageId);
   if (!pkg) return null;
@@ -33,6 +42,11 @@ export function makeSnapshot(packageId, customPrice = null) {
     customPrice !== "" &&
     Number.isFinite(Number(customPrice)) &&
     Number(customPrice) >= 0;
+  const hasDays =
+    deliveryDays !== null &&
+    deliveryDays !== "" &&
+    Number.isFinite(Number(deliveryDays)) &&
+    Number(deliveryDays) >= 1;
   const { price, note } = quote(pkg, state);
   return {
     packageName: pkg.name,
@@ -40,7 +54,7 @@ export function makeSnapshot(packageId, customPrice = null) {
     price: pkg.quoteOnly ? (hasCustom ? Number(customPrice) : null) : price,
     saleNote: pkg.quoteOnly ? "" : note,
     business: state.settings.businessName,
-    delivery: state.settings.deliveryDays,
+    delivery: hasDays ? Number(deliveryDays) : state.settings.deliveryDays,
   };
 }
 
@@ -73,7 +87,11 @@ export function saveDraft(fields, existingId) {
     ...fields,
     id: previous?.id || uid(),
     status: "Draft",
-    snapshot: makeSnapshot(fields.packageId, fields.customPrice),
+    snapshot: makeSnapshot(
+      fields.packageId,
+      fields.customPrice,
+      fields.deliveryDays,
+    ),
     contractDate: at,
     timeline: previous?.timeline || [{ label: "Created", at }],
   };
@@ -176,6 +194,57 @@ export function sign(id, name, browser, drawing = "") {
   return updated;
 }
 
+export function setClientStatus(id, status) {
+  const client = findClient(id);
+  if (!client || client.status === status) return client;
+  const at = now();
+  const updated = {
+    ...client,
+    status,
+    viewAfter: null,
+    timeline: [...(client.timeline || []), { label: status, at }],
+  };
+  logAction(client.name + " marked " + status, {
+    clients: get().clients.map((c) => (c.id === id ? updated : c)),
+  });
+  return updated;
+}
+
+export function toggleDepositPaid(id) {
+  const client = findClient(id);
+  if (!client) return client;
+  const paid = !client.depositPaid;
+  const at = now();
+  const label = paid ? "Deposit paid" : "Deposit unmarked";
+  const updated = {
+    ...client,
+    depositPaid: paid,
+    timeline: [...(client.timeline || []), { label, at }],
+  };
+  logAction(label + " — " + client.name, {
+    clients: get().clients.map((c) => (c.id === id ? updated : c)),
+  });
+  return updated;
+}
+
+export function deleteClient(id) {
+  const list = get().clients;
+  const index = list.findIndex((c) => c.id === id);
+  if (index < 0) return null;
+  const removed = list[index];
+  logAction("Deleted client " + removed.name, {
+    clients: list.filter((c) => c.id !== id),
+  });
+  return { removed, index };
+}
+
+export function restoreClient(client, index) {
+  const list = [...get().clients];
+  if (list.some((c) => c.id === client.id)) return;
+  list.splice(Math.min(index, list.length), 0, client);
+  logAction("Restored client " + client.name, { clients: list });
+}
+
 let templateRequest;
 export async function contractHTML(client) {
   templateRequest ||= fetch(
@@ -202,6 +271,10 @@ export async function contractHTML(client) {
     today: dateLabel(client.contractDate || client.timeline?.[0]?.at || now()),
     package_name: snap.packageName || "Package to be confirmed",
     package_includes: snap.includes || "—",
+    deliverables:
+      String(client.deliverables ?? "").trim() ||
+      snap.includes ||
+      "As agreed in writing",
     session_date: dateLabel(client.date),
     session_time: client.time || "To be confirmed",
     session_location: client.location || "To be confirmed",

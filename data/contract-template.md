@@ -5,6 +5,7 @@ email {{client_email}}, phone {{client_phone}}, dated {{today}}.
 
 ## 1. Project
 Service: **{{package_name}}** — {{package_includes}}
+Deliverables & revisions: {{deliverables}}
 Date & time: {{session_date}} at {{session_time}}
 Location: {{session_location}}
 

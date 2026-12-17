@@ -3,12 +3,14 @@ import { esc, openSheet, closeSheet, toast, rootURL } from "./ui.js";
 import { renderThemes } from "./theme-admin.js";
 import { renderPricing } from "./pricing-admin.js";
 import { renderClients } from "./clients-admin.js";
+import { renderSettings } from "./settings-admin.js";
 import { startClientSimulation } from "./contracts.js";
 const $ = (id) => document.getElementById(id);
 const tabs = {
   theme: renderThemes,
   pricing: renderPricing,
   clients: renderClients,
+  settings: renderSettings,
 };
 let active = "theme",
   signedIn = false,

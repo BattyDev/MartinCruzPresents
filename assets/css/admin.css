@@ -475,3 +475,64 @@ body.mcp-admin .sample-email {
   color: var(--text);
   border-color: var(--line);
 }
+body.mcp-admin .client-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+body.mcp-admin .client-paid {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+body.mcp-admin .state-booked {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+body.mcp-admin .state-delivered {
+  background: rgba(99, 102, 241, 0.22);
+  color: #a5b4fc;
+}
+body.mcp-admin .state-cancelled {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+body.mcp-admin .client-danger {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.32);
+}
+body.mcp-admin .settings-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+body.mcp-admin .settings-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px;
+}
+body.mcp-admin .settings-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+body.mcp-admin .settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px 14px;
+}
+body.mcp-admin .settings-grid .wide {
+  grid-column: 1 / -1;
+}
+body.mcp-admin .settings-card small {
+  font-weight: 400;
+  opacity: 0.65;
+  margin-left: 6px;
+}
+body.mcp-admin .settings-actions {
+  display: flex;
+  justify-content: flex-start;
+}

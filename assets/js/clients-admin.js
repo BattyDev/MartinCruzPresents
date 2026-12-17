@@ -4,26 +4,38 @@ import { money, priceLabel, quote } from "./pricing.js";
 import {
   contractHTML,
   dateLabel,
+  deleteClient,
   emailHTML,
   findClient,
   makeSnapshot,
   recordSend,
+  restoreClient,
   saveDraft,
+  setClientStatus,
   sign,
   signingLink,
   statuses,
+  toggleDepositPaid,
 } from "./contracts.js";
 
 let listRoot,
   selectedStatus = "All",
   searchText = "";
 const e = (value) => esc(String(value ?? ""));
-const chip = (status) =>
+const cleanIg = (value) =>
+  String(value ?? "")
+    .trim()
+    .replace(/^@+/, "")
+    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, "")
+    .replace(/\/.*$/, "");
+const chip = (status, paid = false) =>
+  '<span class="client-chips">' +
+  (paid ? '<span class="client-status client-paid">Paid</span>' : "") +
   '<span class="client-status state-' +
   status.toLowerCase() +
   '">' +
   e(status) +
-  "</span>";
+  "</span></span>";
 const packageName = (c) =>
   c.snapshot?.packageName ||
   get().packages.find((p) => p.id === c.packageId)?.name ||
@@ -48,7 +60,7 @@ function paintRows() {
   const clients = get().clients.filter(
     (c) =>
       (selectedStatus === "All" || c.status === selectedStatus) &&
-      (c.name + " " + c.email + " " + packageName(c))
+      (c.name + " " + c.email + " " + (c.instagram || "") + " " + packageName(c))
         .toLowerCase()
         .includes(query),
   );
@@ -64,8 +76,9 @@ function paintRows() {
           e(packageName(c)) +
           " · " +
           dateLabel(c.date) +
+          (c.instagram ? " · @" + e(c.instagram) : "") +
           "</span></span>" +
-          chip(c.status) +
+          chip(c.status, c.depositPaid) +
           "</button>",
       )
       .join("") || '<p class="client-empty">No clients match this search.</p>';
@@ -216,6 +229,13 @@ function editClient(initial = {}, existingId = null) {
         'required autocomplete="tel"',
       ) +
       input(
+        "Instagram handle",
+        "instagram",
+        "text",
+        initial.instagram,
+        'maxlength="60" placeholder="@handle (optional)"',
+      ) +
+      input(
         "Shoot location",
         "location",
         "text",
@@ -265,6 +285,18 @@ function editClient(initial = {}, existingId = null) {
             '" step="0.01" inputmode="decimal"') +
           (snapshot.price == null ? " disabled" : ""),
       ) +
+      input(
+        "Turnaround (days)",
+        "deliveryDays",
+        "number",
+        initial.deliveryDays ?? "",
+        'min="1" max="365" inputmode="numeric" placeholder="Default: ' +
+          Number(state.settings.deliveryDays || 14) +
+          ' days"',
+      ) +
+      '<label class="client-field wide">Deliverables &amp; revisions<textarea name="deliverables" rows="2" placeholder="e.g. 1 full edit, 3 vertical reels, 2 revision rounds">' +
+      e(initial.deliverables) +
+      "</textarea></label>" +
       '<label class="client-field wide">Project notes<textarea name="notes" rows="3">' +
       e(initial.notes) +
       "</textarea></label></div>" +
@@ -355,6 +387,10 @@ function editClient(initial = {}, existingId = null) {
       pkg?.quoteOnly && rawCustom !== "" ? Number(rawCustom) : null;
     const rawDeposit = String(values.deposit ?? "").trim();
     values.deposit = rawDeposit === "" ? null : Number(rawDeposit);
+    const rawDays = String(values.deliveryDays ?? "").trim();
+    values.deliveryDays = rawDays === "" ? null : Number(rawDays);
+    values.instagram = cleanIg(values.instagram);
+    values.deliverables = String(values.deliverables ?? "").trim();
     values.optOut = fields.optOut.checked;
     const id = saveDraft(values, existingId).id;
     preview(id);
@@ -428,14 +464,22 @@ async function detail(id) {
   if (!c) return;
   const draft = c.status === "Draft",
     lead = c.status === "Lead",
-    signed = c.status === "Signed";
+    signed = c.status === "Signed",
+    postSigned = ["Signed", "Booked", "Delivered", "Cancelled"].includes(
+      c.status,
+    );
   const agreement = lead ? "" : await contractHTML(c);
+  const igHandle = cleanIg(c.instagram);
   const sheet = openSheet(
     c.name,
     '<div data-client-detail="' +
       e(id) +
+      '" data-status="' +
+      e(c.status) +
+      '" data-paid="' +
+      String(!!c.depositPaid) +
       '">' +
-      chip(c.status) +
+      chip(c.status, c.depositPaid) +
       "<h3>" +
       e(packageName(c)) +
       "</h3><p>" +
@@ -446,26 +490,62 @@ async function detail(id) {
       e(c.email) +
       "</dd><dt>Phone</dt><dd>" +
       e(c.phone || "To be confirmed") +
-      "</dd><dt>Location</dt><dd>" +
+      "</dd>" +
+      (igHandle
+        ? '<dt>Instagram</dt><dd><a href="https://www.instagram.com/' +
+          encodeURIComponent(igHandle) +
+          '/" target="_blank" rel="noopener noreferrer">@' +
+          e(igHandle) +
+          "</a></dd>"
+        : "") +
+      "<dt>Location</dt><dd>" +
       e(c.location || "To be confirmed") +
       "</dd>" +
+      (c.snapshot?.price != null
+        ? "<dt>Total / deposit</dt><dd>" +
+          e(money(c.snapshot.price)) +
+          " · deposit " +
+          e(money(c.deposit ?? c.snapshot.price / 2)) +
+          (c.depositPaid ? " (paid)" : "") +
+          "</dd>"
+        : "") +
+      (c.deliverables
+        ? "<dt>Deliverables</dt><dd>" + e(c.deliverables) + "</dd>"
+        : "") +
+      (c.deliveryDays
+        ? "<dt>Turnaround</dt><dd>" + e(c.deliveryDays) + " days</dd>"
+        : "") +
       (c.notes ? "<dt>Notes</dt><dd>" + e(c.notes) + "</dd>" : "") +
       '</dl><div class="client-actions">' +
       (lead || draft
         ? button("edit", lead ? "Create contract" : "Edit details", true)
         : "") +
       (draft ? button("preview", "Preview contract") : "") +
-      (!lead && !signed
+      (!lead && !postSigned
         ? button("send", draft ? "Email contract" : "Resend contract")
         : "") +
       (!lead ? button("copy", "Copy signing link") : "") +
       (["Sent", "Viewed"].includes(c.status)
         ? button("sign", "Simulate client signing")
         : "") +
+      (!lead
+        ? button(
+            "paid",
+            c.depositPaid ? "Unmark deposit paid" : "Mark deposit paid",
+          )
+        : "") +
+      (signed ? button("status-Booked", "Mark booked", true) : "") +
+      (["Signed", "Booked"].includes(c.status)
+        ? button("status-Delivered", "Mark delivered")
+        : "") +
+      (c.status !== "Cancelled"
+        ? button("status-Cancelled", "Cancel project")
+        : button("status-Lead", "Reopen as lead")) +
       button("duplicate", "Duplicate for new shoot") +
       (!lead
         ? button("print", "Download PDF") + button("deposit", "Request deposit")
         : "") +
+      '<button type="button" class="client-button client-danger" data-action="delete">Delete client</button>' +
       "</div>" +
       '<h3>Timeline</h3><ol class="client-timeline">' +
       (c.timeline || [])
@@ -493,8 +573,39 @@ async function detail(id) {
     sign(id, c.name, "Simulated by studio");
     toast("Sample contract signed");
   });
+  on(sheet, "paid", () => {
+    const updated = toggleDepositPaid(id);
+    if (updated) toast(updated.depositPaid ? "Deposit marked paid ✓" : "Deposit unmarked");
+  });
+  for (const nextStatus of ["Booked", "Delivered", "Cancelled", "Lead"]) {
+    on(sheet, "status-" + nextStatus, () => {
+      if (
+        nextStatus === "Cancelled" &&
+        !confirm("Mark " + c.name + " as cancelled?")
+      )
+        return;
+      setClientStatus(id, nextStatus);
+      toast("Marked " + nextStatus);
+    });
+  }
+  on(sheet, "delete", () => {
+    if (!confirm("Delete " + c.name + " from your clients?")) return;
+    const res = deleteClient(id);
+    if (!res) return;
+    closeSheet();
+    toast("Client deleted", "Undo", () => {
+      restoreClient(res.removed, res.index);
+      toast("Client restored");
+    });
+  });
   on(sheet, "duplicate", () =>
-    editClient({ ...c, date: "", time: "", deposit: null }),
+    editClient({
+      ...c,
+      date: "",
+      time: "",
+      deposit: null,
+      depositPaid: false,
+    }),
   );
   on(sheet, "deposit", () =>
     toast("Sample payment link · example.com/deposit/" + id),
@@ -524,6 +635,9 @@ subscribe(() => {
   if (!node) return;
   const current = findClient(node.dataset.clientDetail);
   if (!current) closeSheet();
-  else if (node.querySelector(".client-status").textContent !== current.status)
+  else if (
+    node.dataset.status !== current.status ||
+    node.dataset.paid !== String(!!current.depositPaid)
+  )
     detail(current.id);
 });
