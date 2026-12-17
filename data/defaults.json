@@ -33,14 +33,14 @@
       "overlay": "",
       "schedule": { "enabled": false, "start": "", "end": "" },
       "images": {
-        "hero": "assets/img/marty/profile.jpg",
+        "hero": "assets/img/marty/ig-zuma-1.jpg",
         "gallery": [
-          "assets/img/marty/work-arena.jpg",
-          "assets/img/marty/work-concert.jpg",
-          "assets/img/marty/work-music.jpg",
-          "assets/img/marty/work-editorial.jpg",
-          "assets/img/marty/work-gfx.jpg",
-          "assets/img/marty/work-drone.jpg"
+          "assets/img/marty/yt-bw-portrait.jpg",
+          "assets/img/marty/yt-night-street.jpg",
+          "assets/img/marty/yt-teal-studio.jpg",
+          "assets/img/marty/yt-blue-brick.jpg",
+          "assets/img/marty/yt-white-car.jpg",
+          "assets/img/marty/yt-mountain.jpg"
         ]
       }
     },
@@ -63,14 +63,14 @@
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
       "images": {
-        "hero": "assets/img/marty/profile.jpg",
+        "hero": "assets/img/marty/ig-zuma-1.jpg",
         "gallery": [
-          "assets/img/marty/work-drone.jpg",
-          "assets/img/marty/gallery-6.jpg",
-          "assets/img/marty/work-stage.jpg",
-          "assets/img/marty/work-arena.jpg",
-          "assets/img/marty/work-concert.jpg",
-          "assets/img/marty/work-editorial.jpg"
+          "assets/img/marty/ig-aug-2.jpg",
+          "assets/img/marty/ig-aug-3.jpg",
+          "assets/img/marty/yt-mountain.jpg",
+          "assets/img/marty/yt-white-car.jpg",
+          "assets/img/marty/ig-aug-4.jpg",
+          "assets/img/marty/ig-aug-1.jpg"
         ]
       }
     },
@@ -93,14 +93,14 @@
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
       "images": {
-        "hero": "assets/img/marty/profile.jpg",
+        "hero": "assets/img/marty/ig-zuma-1.jpg",
         "gallery": [
-          "assets/img/marty/work-arena.jpg",
-          "assets/img/marty/work-concert.jpg",
-          "assets/img/marty/work-music.jpg",
-          "assets/img/marty/work-editorial.jpg",
-          "assets/img/marty/work-gfx.jpg",
-          "assets/img/marty/work-drone.jpg"
+          "assets/img/marty/yt-bw-portrait.jpg",
+          "assets/img/marty/yt-night-street.jpg",
+          "assets/img/marty/yt-teal-studio.jpg",
+          "assets/img/marty/yt-blue-brick.jpg",
+          "assets/img/marty/yt-white-car.jpg",
+          "assets/img/marty/yt-mountain.jpg"
         ]
       }
     },
@@ -123,14 +123,14 @@
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
       "images": {
-        "hero": "assets/img/marty/profile.jpg",
+        "hero": "assets/img/marty/ig-zuma-1.jpg",
         "gallery": [
-          "assets/img/marty/work-arena.jpg",
-          "assets/img/marty/work-concert.jpg",
-          "assets/img/marty/work-music.jpg",
-          "assets/img/marty/work-editorial.jpg",
-          "assets/img/marty/work-gfx.jpg",
-          "assets/img/marty/work-drone.jpg"
+          "assets/img/marty/yt-bw-portrait.jpg",
+          "assets/img/marty/yt-night-street.jpg",
+          "assets/img/marty/yt-teal-studio.jpg",
+          "assets/img/marty/yt-blue-brick.jpg",
+          "assets/img/marty/yt-white-car.jpg",
+          "assets/img/marty/yt-mountain.jpg"
         ]
       }
     }

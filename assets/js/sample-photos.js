@@ -1,4 +1,36 @@
 export const descriptions = {
+  "assets/img/marty/yt-bw-portrait.jpg":
+    "Black and white music video portrait frame",
+  "assets/img/marty/yt-night-street.jpg":
+    "Night street music video scene",
+  "assets/img/marty/yt-teal-studio.jpg":
+    "Teal-lit studio vocal portrait",
+  "assets/img/marty/yt-blue-brick.jpg":
+    "Blue-lit music video performance frame",
+  "assets/img/marty/yt-white-car.jpg":
+    "Outdoor music video frame with sports car",
+  "assets/img/marty/yt-mountain.jpg":
+    "Outdoor location music video frame in golden light",
+  "assets/img/marty/yt-club-blue.jpg":
+    "Deep blue studio performance frame",
+  "assets/img/marty/ig-zuma-1.jpg":
+    "Moody dark flash portrait of Martin Cruz",
+  "assets/img/marty/ig-zuma-2.jpg":
+    "Candlelit portrait of Martin Cruz",
+  "assets/img/marty/ig-zuma-3.jpg":
+    "Evening table portrait of Martin Cruz",
+  "assets/img/marty/ig-zuma-4.jpg":
+    "Neon-lit nightlife behind-the-scenes portrait of Martin Cruz",
+  "assets/img/marty/ig-aug-1.jpg":
+    "Martin Cruz checking his Sony camera on set",
+  "assets/img/marty/ig-aug-2.jpg":
+    "Martin Cruz directing a shoot with his camera",
+  "assets/img/marty/ig-aug-3.jpg":
+    "Martin Cruz photographing along the coast",
+  "assets/img/marty/ig-aug-4.jpg":
+    "Martin Cruz photographing a formal event indoors",
+  "assets/img/marty/ig-aug-5.jpg":
+    "Martin Cruz shooting in a studio",
   "assets/img/marty/work-arena.jpg": "Live arena basketball action shot",
   "assets/img/marty/work-stage.jpg": "Concert crowd and stage lighting",
   "assets/img/marty/work-concert.jpg": "Live vocal performance under stage lights",

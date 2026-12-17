@@ -263,29 +263,32 @@ $("inquiry-form").onsubmit = (e) => {
   $("thanks").focus();
 };
 const heroVideo = $("hero-video");
-if (
-  heroVideo &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
+const reduceMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (heroVideo && reduceMotion()) {
   heroVideo.pause();
   heroVideo.removeAttribute("autoplay");
 }
+const reelModal = $("reel-modal");
 const reel = $("showreel");
-const reelPlay = $("reel-play");
-if (reel && reelPlay) {
-  reelPlay.onclick = () => {
-    reel.controls = true;
-    reel.play();
-    reelPlay.hidden = true;
+const playReelBtn = $("play-reel-btn");
+const closeReelBtn = $("close-reel");
+if (reelModal && reel && playReelBtn) {
+  playReelBtn.onclick = () => {
     if (heroVideo) heroVideo.pause();
+    reelModal.showModal();
+    if (reel.ended) reel.currentTime = 0;
+    reel.play().catch(() => {});
   };
-  reel.addEventListener("ended", () => {
-    reelPlay.hidden = false;
-    reel.controls = false;
-    if (
-      heroVideo &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+  if (closeReelBtn) closeReelBtn.onclick = () => reelModal.close();
+  reelModal.onclick = (e) => {
+    if (e.target === reelModal) reelModal.close();
+  };
+  const bookLink = reelModal.querySelector(".reel-book-link");
+  if (bookLink) bookLink.onclick = () => reelModal.close();
+  reelModal.addEventListener("close", () => {
+    reel.pause();
+    if (heroVideo && !reduceMotion()) {
       heroVideo.play().catch(() => {});
     }
   });

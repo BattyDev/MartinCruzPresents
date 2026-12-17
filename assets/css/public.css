@@ -180,6 +180,7 @@
   background: rgba(9, 9, 11, 0.55);
   border-color: color-mix(in srgb, var(--text) 32%, transparent);
   color: var(--text);
+  cursor: pointer;
 }
 .kicker {
   display: flex;
@@ -199,8 +200,7 @@
   margin: 0 0 12px;
   font-family: var(--heading-font);
 }
-.section,
-#reel {
+.section {
   scroll-margin-top: 78px;
 }
 .section {
@@ -597,92 +597,60 @@ body.mcp-site {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.reel-showcase {
-  display: grid;
-  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 4vw, 48px);
-  margin: 0 0 clamp(22px, 3vw, 32px);
-  padding: clamp(14px, 2vw, 22px);
+#reel-modal {
   background: var(--surface);
+  color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 6px;
+  padding: 12px;
+  width: min(94vw, 560px);
+  max-width: 94vw;
 }
-.reel-frame {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  background: #000;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  overflow: hidden;
+#reel-modal::backdrop {
+  background: rgba(0, 0, 0, 0.86);
 }
-.reel-video {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-}
-.reel-play {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.reel-modal-head,
+.reel-modal-foot {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 12px;
-  border: 0;
-  border-radius: 0;
-  background: rgba(9, 9, 11, 0.36);
-  color: #f4f3ef;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+}
+.reel-modal-head {
+  margin-bottom: 10px;
   font-weight: 500;
+}
+#close-reel {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
   cursor: pointer;
 }
-.reel-play:hover {
-  background: rgba(9, 9, 11, 0.48);
-  filter: none;
+#showreel {
+  width: 100%;
+  max-height: 70dvh;
+  display: block;
+  background: #000;
+  border-radius: 3px;
 }
-.reel-play svg {
-  width: 56px;
-  height: 56px;
-  padding: 15px 13px 15px 17px;
-  border-radius: 50%;
-  background: rgba(244, 243, 239, 0.92);
-  color: #09090b;
-  fill: currentColor;
+.reel-modal-foot {
+  margin-top: 10px;
 }
-.reel-copy h3 {
-  font: 600 clamp(1.25rem, 2.2vw, 1.55rem) / 1.2 var(--heading-font);
-  letter-spacing: -0.02em;
-  margin: 0 0 10px;
-}
-.reel-copy p {
-  font-size: 0.98rem;
-  line-height: 1.6;
-  max-width: 38ch;
-  color: color-mix(in srgb, var(--text) 80%, transparent);
-  margin: 0;
-}
-.reel-actions {
-  display: flex;
-  flex-wrap: wrap;
+.reel-ig-link,
+.reel-book-link {
+  min-height: 40px;
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 20px;
-}
-.reel-actions .btn {
-  border-radius: 4px;
-}
-.reel-ext {
-  font-size: 0.9rem;
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 4px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
 }
 body.mcp-site .gallery-grid {
   columns: unset;
@@ -692,9 +660,12 @@ body.mcp-site .gallery-grid {
 }
 body.mcp-site .gallery-grid button {
   margin: 0;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 16 / 10;
   border: 1px solid var(--line);
   border-radius: 3px;
+}
+body.mcp-site .gallery-grid img {
+  object-position: 50% 24%;
 }
 body.mcp-site .gallery-note {
   margin-top: 12px;
@@ -719,18 +690,13 @@ body.mcp-site .inquiry {
   align-items: start;
 }
 body.mcp-site .portrait {
-  object-position: 50% 10%;
+  object-position: 50% 0%;
 }
 .demo-note {
   opacity: 0.55;
   font-size: 0.82rem;
 }
 @media (max-width: 899px) {
-  .reel-showcase {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 12px;
-  }
   body.mcp-site .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;

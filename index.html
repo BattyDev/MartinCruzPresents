@@ -14,10 +14,10 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/base.css?v=9" />
-    <link rel="stylesheet" href="assets/css/themes.css?v=9" />
-    <link rel="stylesheet" href="assets/css/public.css?v=9" />
-    <script type="module" src="assets/js/public.js?v=9"></script>
+    <link rel="stylesheet" href="assets/css/base.css?v=10" />
+    <link rel="stylesheet" href="assets/css/themes.css?v=10" />
+    <link rel="stylesheet" href="assets/css/public.css?v=10" />
+    <script type="module" src="assets/js/public.js?v=10"></script>
   </head>
   <body class="mcp-site">
     <a class="skip" href="#main">Skip to content</a>
@@ -87,7 +87,13 @@
               rel="noopener noreferrer"
               >DM on Instagram</a
             >
-            <a class="btn hero-secondary" href="#reel">Play with sound</a>
+            <button
+              type="button"
+              class="btn hero-secondary"
+              id="play-reel-btn"
+            >
+              Play with sound
+            </button>
           </div>
         </div>
       </section>
@@ -99,7 +105,7 @@
               href="https://www.instagram.com/reel/DWHL38pirk4/"
               target="_blank"
               rel="noopener noreferrer"
-              >Open on Instagram</a
+              >Watch reel on Instagram</a
             >
             <span aria-hidden="true">·</span>
             <a
@@ -110,50 +116,10 @@
             >
           </p>
         </div>
-        <div id="reel" class="reel-showcase">
-          <div class="reel-frame">
-            <video
-              id="showreel"
-              class="reel-video"
-              src="assets/video/showreel.mp4"
-              poster="assets/img/marty/reel-poster.jpg"
-              playsinline
-              preload="metadata"
-            ></video>
-            <button
-              type="button"
-              id="reel-play"
-              class="reel-play"
-              aria-label="Play highlight reel"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              <span>Play reel · 0:51</span>
-            </button>
-          </div>
-          <div class="reel-copy">
-            <h3>Highlight reel</h3>
-            <p>
-              Live arenas, concert crowds, music videos, 3D motion, and travel —
-              50 seconds cut straight from recent shoots.
-            </p>
-            <div class="reel-actions">
-              <a class="btn" href="#inquiry"><span id="cta">Book a shoot</span></a>
-              <a
-                class="reel-ext"
-                href="https://www.instagram.com/reel/DWHL38pirk4/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >View reel on Instagram</a
-              >
-            </div>
-          </div>
-        </div>
         <div class="gallery-grid" id="gallery-grid"></div>
         <p class="gallery-note">
-          <span id="gallery-theme">Studio</span> stills from Martin’s
-          @martincruzpresents highlight reel.
+          HD frames from Martin’s official YouTube playlist — see Instagram for
+          full event, concert, and GFX work.
           <a href="photo-credits.html">Credits</a>
         </p>
       </section>
@@ -170,9 +136,9 @@
         <div class="wrap about-layout">
           <img
             class="portrait"
-            src="assets/img/marty/bts-camera.jpg"
+            src="assets/img/marty/ig-aug-2.jpg"
             loading="lazy"
-            alt="Martin Cruz holding his camera on a shoot"
+            alt="Martin Cruz directing a shoot with his camera"
           />
           <div>
             <h2 class="section-label">About</h2>
@@ -322,6 +288,30 @@
         <button id="previous" aria-label="Previous photo">←</button
         ><span id="light-count"></span
         ><button id="next" aria-label="Next photo">→</button>
+      </div>
+    </dialog>
+    <dialog id="reel-modal" aria-label="Highlight reel">
+      <div class="reel-modal-head">
+        <span>Highlight reel · 0:51</span>
+        <button type="button" id="close-reel" aria-label="Close video">×</button>
+      </div>
+      <video
+        id="showreel"
+        src="assets/video/showreel.mp4"
+        poster="assets/img/marty/reel-poster.jpg"
+        controls
+        playsinline
+        preload="none"
+      ></video>
+      <div class="reel-modal-foot">
+        <a
+          class="reel-ig-link"
+          href="https://www.instagram.com/reel/DWHL38pirk4/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Watch on Instagram ↗</a
+        >
+        <a class="reel-book-link" href="#inquiry"><span id="cta">Book a shoot</span></a>
       </div>
     </dialog>
   </body>
