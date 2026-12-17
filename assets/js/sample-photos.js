@@ -1,4 +1,11 @@
 export const descriptions = {
+  "assets/img/marty/work-arena.jpg": "Live arena basketball action shot",
+  "assets/img/marty/work-stage.jpg": "Concert crowd and stage lighting",
+  "assets/img/marty/work-concert.jpg": "Live vocal performance under stage lights",
+  "assets/img/marty/work-music.jpg": "Red-lit music video portrait",
+  "assets/img/marty/work-editorial.jpg": "Dark editorial shoot with red roses",
+  "assets/img/marty/work-gfx.jpg": "3D artwork and motion graphics frame",
+  "assets/img/marty/work-drone.jpg": "Aerial drone view of palm-lined resort",
   "assets/img/marty/logo.jpg":
     "Martin Cruz Presents — highlight reel cover on @martincruzpresents",
   "assets/img/marty/profile.jpg":

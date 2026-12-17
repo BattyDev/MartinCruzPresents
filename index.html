@@ -14,10 +14,10 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/css/base.css?v=5" />
-    <link rel="stylesheet" href="assets/css/themes.css?v=5" />
-    <link rel="stylesheet" href="assets/css/public.css?v=5" />
-    <script type="module" src="assets/js/public.js?v=5"></script>
+    <link rel="stylesheet" href="assets/css/base.css?v=6" />
+    <link rel="stylesheet" href="assets/css/themes.css?v=6" />
+    <link rel="stylesheet" href="assets/css/public.css?v=7" />
+    <script type="module" src="assets/js/public.js?v=6"></script>
   </head>
   <body class="mcp-site">
     <a class="skip" href="#main">Skip to content</a>
@@ -78,12 +78,7 @@
               rel="noopener noreferrer"
               >DM on Instagram</a
             >
-            <a
-              class="btn hero-secondary"
-              id="hero-email"
-              href="#inquiry"
-              ><span id="cta">Book a shoot</span></a
-            >
+            <a class="btn hero-secondary" href="#reel">Watch reel</a>
           </div>
         </div>
       </section>
@@ -92,10 +87,10 @@
           <h2 class="section-label">Work</h2>
           <p class="gallery-links">
             <a
-              href="https://www.instagram.com/martincruzpresents/reel/DWHL38pirk4/"
+              href="https://www.instagram.com/reel/DWHL38pirk4/"
               target="_blank"
               rel="noopener noreferrer"
-              >Watch reel on Instagram</a
+              >Open on Instagram</a
             >
             <span aria-hidden="true">·</span>
             <a
@@ -106,10 +101,50 @@
             >
           </p>
         </div>
+        <div id="reel" class="reel-showcase">
+          <div class="reel-frame">
+            <video
+              id="showreel"
+              class="reel-video"
+              src="assets/video/showreel.mp4"
+              poster="assets/img/marty/reel-poster.jpg"
+              playsinline
+              preload="metadata"
+            ></video>
+            <button
+              type="button"
+              id="reel-play"
+              class="reel-play"
+              aria-label="Play highlight reel"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span>Play reel · 0:51</span>
+            </button>
+          </div>
+          <div class="reel-copy">
+            <h3>Highlight reel</h3>
+            <p>
+              Live arenas, concert crowds, music videos, 3D motion, and travel —
+              50 seconds cut straight from recent shoots.
+            </p>
+            <div class="reel-actions">
+              <a class="btn" href="#inquiry"><span id="cta">Book a shoot</span></a>
+              <a
+                class="reel-ext"
+                href="https://www.instagram.com/reel/DWHL38pirk4/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View reel on Instagram</a
+              >
+            </div>
+          </div>
+        </div>
         <div class="gallery-grid" id="gallery-grid"></div>
         <p class="gallery-note">
-          <span id="gallery-theme">Studio</span> selects from
-          @martincruzpresents · full portfolio drops coming soon.
+          <span id="gallery-theme">Studio</span> stills from Martin’s
+          @martincruzpresents highlight reel.
           <a href="photo-credits.html">Credits</a>
         </p>
       </section>

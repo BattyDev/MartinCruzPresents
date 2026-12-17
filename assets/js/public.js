@@ -34,8 +34,10 @@ function render() {
   applyTheme(current);
   const headline = current.headline.trim();
   $("headline").innerHTML = esc(headline).replace(/\n/g, "<br>");
-  for (const id of ["tagline", "subline", "cta"])
-    $(id).textContent = current[id].replace(/\s*→$/, "");
+  for (const id of ["tagline", "subline", "cta"]) {
+    const el = $(id);
+    if (el) el.textContent = current[id].replace(/\s*→$/, "");
+  }
   const brand = s.settings.businessName;
   const suffix = brand.match(/\s+(Photography|Presents)$/i);
   document.querySelector(".studio-name").textContent = suffix
@@ -260,3 +262,16 @@ $("inquiry-form").onsubmit = (e) => {
   $("thanks").hidden = false;
   $("thanks").focus();
 };
+const reel = $("showreel");
+const reelPlay = $("reel-play");
+if (reel && reelPlay) {
+  reelPlay.onclick = () => {
+    reel.controls = true;
+    reel.play();
+    reelPlay.hidden = true;
+  };
+  reel.addEventListener("ended", () => {
+    reelPlay.hidden = false;
+    reel.controls = false;
+  });
+}

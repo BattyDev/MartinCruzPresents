@@ -35,10 +35,12 @@
       "images": {
         "hero": "assets/img/marty/profile.jpg",
         "gallery": [
-          "assets/img/marty/logo.jpg",
-          "assets/img/marty/bts-camera.jpg",
-          "assets/img/marty/gallery-6.jpg",
-          "assets/img/marty/gallery-5.jpg"
+          "assets/img/marty/work-arena.jpg",
+          "assets/img/marty/work-concert.jpg",
+          "assets/img/marty/work-music.jpg",
+          "assets/img/marty/work-editorial.jpg",
+          "assets/img/marty/work-gfx.jpg",
+          "assets/img/marty/work-drone.jpg"
         ]
       }
     },
@@ -63,10 +65,12 @@
       "images": {
         "hero": "assets/img/marty/profile.jpg",
         "gallery": [
-          "assets/img/marty/bts-camera.jpg",
+          "assets/img/marty/work-drone.jpg",
           "assets/img/marty/gallery-6.jpg",
-          "assets/img/marty/gallery-5.jpg",
-          "assets/img/marty/logo.jpg"
+          "assets/img/marty/work-stage.jpg",
+          "assets/img/marty/work-arena.jpg",
+          "assets/img/marty/bts-camera.jpg",
+          "assets/img/marty/work-editorial.jpg"
         ]
       }
     },
@@ -91,10 +95,12 @@
       "images": {
         "hero": "assets/img/marty/profile.jpg",
         "gallery": [
-          "assets/img/marty/logo.jpg",
-          "assets/img/marty/bts-camera.jpg",
-          "assets/img/marty/gallery-6.jpg",
-          "assets/img/marty/gallery-5.jpg"
+          "assets/img/marty/work-arena.jpg",
+          "assets/img/marty/work-concert.jpg",
+          "assets/img/marty/work-music.jpg",
+          "assets/img/marty/work-editorial.jpg",
+          "assets/img/marty/work-gfx.jpg",
+          "assets/img/marty/work-drone.jpg"
         ]
       }
     },
@@ -119,10 +125,12 @@
       "images": {
         "hero": "assets/img/marty/profile.jpg",
         "gallery": [
-          "assets/img/marty/logo.jpg",
-          "assets/img/marty/bts-camera.jpg",
-          "assets/img/marty/gallery-6.jpg",
-          "assets/img/marty/gallery-5.jpg"
+          "assets/img/marty/work-arena.jpg",
+          "assets/img/marty/work-concert.jpg",
+          "assets/img/marty/work-music.jpg",
+          "assets/img/marty/work-editorial.jpg",
+          "assets/img/marty/work-gfx.jpg",
+          "assets/img/marty/work-drone.jpg"
         ]
       }
     }
