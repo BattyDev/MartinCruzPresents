@@ -1,4 +1,4 @@
-const key = "mcp-demo-state-v2";
+const key = "mcp-demo-state-v3";
 let defaults,
   state,
   memoryOnly = false;

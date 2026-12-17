@@ -1,5 +1,5 @@
 import { get, ready, subscribe } from "./store.js";
-import { descriptions, packagePhotos } from "./sample-photos.js";
+import { descriptions } from "./sample-photos.js";
 import { applyTheme, activeTheme } from "./themes.js";
 import {
   activeSale,
@@ -32,18 +32,7 @@ function render() {
   current = s.themes.find((t) => t.id === override) || activeTheme(s);
   applyTheme(current);
   const headline = current.headline.trim();
-  const split = headline.includes("\n")
-    ? headline.indexOf("\n")
-    : headline.includes(",")
-      ? headline.indexOf(",") + 1
-      : -1;
-  $("headline").innerHTML =
-    split < 0
-      ? esc(headline)
-      : esc(headline.slice(0, split)) +
-        "<br><em>" +
-        esc(headline.slice(split).trim()) +
-        "</em>";
+  $("headline").innerHTML = esc(headline).replace(/\n/g, "<br>");
   for (const id of ["tagline", "subline", "cta"])
     $(id).textContent = current[id].replace(/\s*→$/, "");
   const brand = s.settings.businessName;
@@ -53,12 +42,6 @@ function render() {
     : brand;
   const brandSuffix = document.querySelector(".brand small");
   if (brandSuffix && suffix) brandSuffix.textContent = suffix[1];
-  $("hero-img").src = current.images.hero;
-  $("hero-img").alt =
-    descriptions[current.images.hero] || current.name + " session photograph";
-  const collection = $("collection-name");
-  if (collection)
-    collection.textContent = current.name + " · @martincruzpresents";
   $("gallery-theme").textContent = current.name;
   const key = JSON.stringify(current.images.gallery);
   if (key !== galleryKey) {
@@ -89,16 +72,8 @@ function render() {
   $("package-list").innerHTML = packages
     .map((p) => {
       const q = quote(p, s);
-      const image = Object.hasOwn(packagePhotos, p.id) && packagePhotos[p.id];
       return (
         '<article class="package-card">' +
-        (image
-          ? '<img class="package-photo" loading="lazy" src="' +
-            esc(image) +
-            '" alt="' +
-            esc(descriptions[image]) +
-            '">'
-          : "") +
         (q.sale ? '<span class="badge">Sale</span> ' : "") +
         (p.featured ? '<span class="badge">Featured</span>' : "") +
         "<h3>" +
@@ -141,7 +116,44 @@ function render() {
   $("copyright").textContent =
     "© " + new Date().getFullYear() + " " + s.settings.businessName;
   $("theme-switch").hidden = !s.settings.showSwitcher || embedded;
+  const packagesVisible = s.packages.filter((p) => p.visible);
+  const rateLine = (id, label) => {
+    const p = packagesVisible.find((x) => x.id === id);
+    if (!p) return "";
+    return label + " " + priceLabel(p, s);
+  };
+  const rates = $("hero-rates");
+  if (rates) {
+    const bits = [
+      rateLine("photo-coverage", "Photo from"),
+      rateLine("video-production", "Video from"),
+      rateLine("gfx-promo", "GFX from"),
+      "Custom quote",
+    ].filter(Boolean);
+    rates.innerHTML = bits
+      .map(
+        (text, i) =>
+          '<a href="#packages">' +
+          esc(text) +
+          "</a>" +
+          (i < bits.length - 1 ? '<span aria-hidden="true"> · </span>' : ""),
+      )
+      .join("");
+  }
   const contact = s.settings.contact;
+  const mail = $("hero-email");
+  if (contact && mail) {
+    mail.href = "mailto:" + encodeURIComponent(contact.email);
+  }
+  const ig = $("hero-ig");
+  if (contact && ig) {
+    ig.href =
+      "https://www.instagram.com/" + encodeURIComponent(contact.instagram) + "/";
+  }
+  const call = $("mobile-call");
+  if (contact && call) {
+    call.href = "tel:" + contact.phone.replace(/\D/g, "");
+  }
   const facts = $("contact-facts");
   if (contact && facts) {
     facts.innerHTML =

@@ -8,6 +8,12 @@
     <meta name="theme-color" content="#111116" />
     <title>Martin Cruz Presents · Video · Photo · GFX</title>
     <link rel="icon" href="assets/img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/themes.css" />
     <link rel="stylesheet" href="assets/css/public.css" />
@@ -28,11 +34,7 @@
         <nav id="main-nav" aria-label="Site navigation">
           <a href="#gallery">Work</a><a href="#about">About</a
           ><a href="#packages">Services</a
-          ><a class="book-nav" href="#inquiry"
-            >Get a quote
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/img/icons.svg#arrow"></use></svg
-          ></a>
+          ><a class="book-nav" href="#inquiry">Contact</a>
         </nav>
         <button
           id="menu"
@@ -48,131 +50,101 @@
     </header>
     <main id="main">
       <section class="hero">
-        <div class="hero-inner wrap">
-          <div class="hero-copy">
-            <p class="kicker">
-              <span class="rule"></span
-              ><span id="tagline">Video · Photo · GFX</span>
-            </p>
-            <h1 id="headline">
-              Visual stories<br /><em>that move.</em>
-            </h1>
-            <p id="subline">
-              Salem &amp; Greater Boston — international when the project
-              calls for it. I'm just a cameraman.
-            </p>
-            <a class="btn primary hero-cta" href="#inquiry"
-              ><span id="cta">Request a quote</span>
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/img/icons.svg#arrow"></use></svg
-            ></a>
+        <div class="wrap hero-show">
+          <div class="hero-player">
+            <iframe
+              title="Martin Cruz — video playlist"
+              src="https://www.youtube.com/embed/videoseries?list=PLx4mPfX0LTD28hpDmz2Pvu2o6jyimMeXI"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
           </div>
-          <div class="hero-media">
-            <div class="hero-player">
-              <iframe
-                title="Martin Cruz — video playlist"
-                src="https://www.youtube.com/embed/videoseries?list=PLx4mPfX0LTD28hpDmz2Pvu2o6jyimMeXI"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                loading="lazy"
-              ></iframe>
-            </div>
+          <p class="hero-video-meta">
             <a
-              class="hero-frame"
+              id="hero-reel-link"
               href="https://www.instagram.com/martincruzpresents/reel/DWHL38pirk4/"
               target="_blank"
               rel="noopener noreferrer"
-              ><img
-                id="hero-img"
-                width="1600"
-                height="900"
-                alt="Featured reel from @martincruzpresents"
-              /><span class="hero-frame-label"
-                ><span id="collection-name">Featured reel</span> · open on
-                Instagram</span
-              ></a
+              >Latest reel on Instagram</a
+            >
+            ·
+            <a
+              href="https://www.youtube.com/playlist?list=PLx4mPfX0LTD28hpDmz2Pvu2o6jyimMeXI"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Full playlist</a
+            >
+          </p>
+        </div>
+        <div class="wrap hero-intro">
+          <p class="hero-tag" id="tagline">Video · Photo · GFX</p>
+          <h1 id="headline">Just a cameraman.</h1>
+          <p id="subline">
+            Video, photo, and GFX — Salem &amp; Boston, international when the
+            job needs it.
+          </p>
+          <p class="hero-rates" id="hero-rates" aria-label="Starting rates"></p>
+          <div class="hero-actions">
+            <a
+              class="btn primary"
+              id="hero-ig"
+              href="https://www.instagram.com/martincruzpresents/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >DM on Instagram</a
+            >
+            <a class="btn" id="hero-email" href="#inquiry"
+              ><span id="cta">Email for a quote</span></a
             >
           </div>
         </div>
       </section>
+      <section id="packages" class="wrap section">
+        <h2 class="section-label">Rates</h2>
+        <p class="section-desc">
+          Starting points from Martin’s published rate card — confirm before you
+          book. Custom tours and multi-day work:
+          <a href="#inquiry">ask for a quote</a>.
+        </p>
+        <div id="package-list" class="package-list"></div>
+      </section>
       <section id="gallery" class="wrap section gallery-section">
-        <div class="section-title">
-          <div>
-            <p class="kicker">
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/img/icons.svg#camera"></use>
-              </svg>
-              Selected frames
-            </p>
-            <h2>On camera<span>.</span></h2>
-          </div>
-          <p class="gallery-note">
-            Frames pulled from
-            <em id="gallery-theme">Studio</em> · @martincruzpresents.
-            <a href="photo-credits.html">Credits</a>
-          </p>
-        </div>
+        <h2 class="section-label">Work</h2>
+        <p class="gallery-note">
+          Frames from <span id="gallery-theme">Nightlife</span> ·
+          @martincruzpresents.
+          <a href="photo-credits.html">Credits</a>
+        </p>
         <div class="gallery-grid" id="gallery-grid"></div>
       </section>
       <section class="about section" id="about">
         <div class="wrap about-layout">
           <img
             class="portrait"
-            src="assets/img/marty/gallery-1.jpg"
+            src="assets/img/marty/profile.jpg"
             loading="lazy"
-            alt="Martin Cruz behind the camera"
+            alt="Martin Cruz"
           />
           <div>
-            <p class="kicker">
-              <svg class="icon" aria-hidden="true">
-                <use href="assets/img/icons.svg#leaf"></use>
-              </svg>
-              North Shore · Boston · travel
-            </p>
-            <h2>Hey, I'm Martin.</h2>
+            <h2 class="section-label">About</h2>
             <p>
-              I'm Martin Cruz — photographer, videographer, and GFX under
-              <strong>Martin Cruz Presents</strong>. I grew up shooting for
-              myself, then built a path through private events, Boston
-              nightlife, and major concerts. That world connected me to
-              international bookings and years behind the lens for artists,
-              brands, and creators.
+              Martin Cruz — photo, video, and GFX as
+              <strong>Martin Cruz Presents</strong>. Private events, Boston
+              nightlife, concerts, and international bookings for artists and
+              brands.
             </p>
             <p>
-              I do photo, video, behind-the-scenes, promos, and graphics from
-              one multifaceted studio so you are not juggling five vendors. From
-              arena floors to music videos, the goal is the same: a visual
-              storyline your audience feels. Not sure if I am the right fit? Send
-              a message — we'll figure it out.
+              One contact for shoots, BTS, promos, and graphics — arena floors
+              to music videos. Not sure it’s a fit? Send a message and we’ll
+              figure it out.
             </p>
           </div>
         </div>
       </section>
-      <section id="packages" class="wrap section">
-        <p class="kicker">
-          <svg class="icon" aria-hidden="true">
-            <use href="assets/img/icons.svg#sun"></use>
-          </svg>
-          Services
-        </p>
-        <h2>Rates &amp; packages<span>.</span></h2>
-        <p class="section-desc">
-          Starting points from Martin’s published rate card — he’ll confirm
-          final numbers before you book. Hide any package in admin or pick
-          <strong>Custom scope</strong> for tours, multi-day events, and full
-          music videos.
-        </p>
-        <div id="package-list" class="package-list"></div>
-      </section>
-      <section class="reviews section">
+      <section class="reviews section" hidden>
         <div class="wrap">
-          <p class="kicker">
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/img/icons.svg#star"></use>
-            </svg>
-            Creator energy
-          </p>
-          <h2>From the timeline<span>.</span></h2>
+          <h2 class="section-label">Notes from the feed</h2>
           <div class="quotes">
             <blockquote>
               <p>Stay posting your stuff — creators get it.</p>
@@ -200,19 +172,15 @@
       </section>
       <section id="inquiry" class="wrap section inquiry">
         <div>
-          <p class="kicker">
-            <svg class="icon" aria-hidden="true">
-              <use href="assets/img/icons.svg#camera"></use>
-            </svg>
-            Book / inquire
-          </p>
-          <h2>Let's build<br /><em>your visual.</em></h2>
+          <h2 class="section-label">Contact</h2>
           <p>
-            Pick a service, timing, location, and links to references. For
-            fast-turn work, DM Instagram first.
+            Fast-turn gigs: DM Instagram first. For quotes with dates and scope,
+            use the form — Martin follows up by email on a live site.
           </p>
           <ul class="contact-facts" id="contact-facts"></ul>
-          <small>Demo inquiry · Saved in this browser only</small>
+          <small class="demo-note"
+            >Pitch demo: inquiries save in this browser only.</small
+          >
         </div>
         <form id="inquiry-form">
           <label
@@ -234,13 +202,25 @@
               autocomplete="tel"
               required /></label
           ><label
-            >Preferred date<input name="date" type="date" required /></label
+            >Date or timeframe<input
+              name="date"
+              type="text"
+              placeholder="e.g. March 14 or flexible"
+              maxlength="80"
+          /></label
           ><label class="full"
             >Service<select
               required
               name="packageId"
               id="inquiry-package"
             ></select></label
+          ><label class="full"
+            >What do you need?<textarea
+              name="notes"
+              rows="4"
+              placeholder="Venue, deliverables, links to references"
+              maxlength="2000"
+            ></textarea></label
           ><button class="btn primary full">
             Send inquiry
             <svg class="icon" aria-hidden="true">
@@ -278,7 +258,17 @@
         >
       </div>
     </footer>
-    <button id="theme-switch" class="switcher">
+    <aside class="mobile-book" aria-label="Quick contact">
+      <a
+        class="btn primary"
+        href="https://www.instagram.com/martincruzpresents/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Instagram</a
+      >
+      <a class="btn" id="mobile-call" href="tel:9783941508">Call</a>
+    </aside>
+    <button id="theme-switch" class="switcher" hidden>
       <svg class="icon" aria-hidden="true">
         <use href="assets/img/icons.svg#palette"></use>
       </svg>

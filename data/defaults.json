@@ -2,7 +2,7 @@
   "settings": {
     "businessName": "Martin Cruz Presents",
     "deliveryDays": 14,
-    "showSwitcher": true,
+    "showSwitcher": false,
     "contact": {
       "email": "shotbymartincruz@gmail.com",
       "phone": "(978) 394-1508",
@@ -11,7 +11,7 @@
     }
   },
   "mode": "manual",
-  "themeId": "studio",
+  "themeId": "nightlife",
   "previewDate": "",
   "themes": [
     {
@@ -25,10 +25,10 @@
         "accent": "#c9a227",
         "accentText": "#111116"
       },
-      "headingFont": "'Segoe UI', system-ui, -apple-system, sans-serif",
-      "headline": "Visual stories\nthat move.",
-      "subline": "Video, photo, and GFX from Salem to Boston — and wherever the job takes me.",
-      "cta": "Request a quote",
+      "headingFont": "'IBM Plex Sans', sans-serif",
+      "headline": "Just a cameraman.",
+      "subline": "Video, photo, and GFX — Salem & Boston, international when the job needs it.",
+      "cta": "Email for a quote",
       "tagline": "Video · Photo · GFX",
       "overlay": "",
       "schedule": { "enabled": false, "start": "", "end": "" },
@@ -55,10 +55,10 @@
         "accent": "#3d8bfd",
         "accentText": "#0d1117"
       },
-      "headingFont": "'Segoe UI', system-ui, -apple-system, sans-serif",
-      "headline": "Every frame\ncounts.",
-      "subline": "Corporate events, private celebrations, and brand shoots — photo and video together.",
-      "cta": "Book event coverage",
+      "headingFont": "'IBM Plex Sans', sans-serif",
+      "headline": "Events and brand shoots.",
+      "subline": "One contact for photo and video — corporate, private, and on-location.",
+      "cta": "Email for a quote",
       "tagline": "Events & brand shoots",
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
@@ -85,10 +85,10 @@
         "accent": "#e85d75",
         "accentText": "#1a0a0e"
       },
-      "headingFont": "'Segoe UI', system-ui, -apple-system, sans-serif",
-      "headline": "Lights up.\nCameras on.",
-      "subline": "Clubs, concerts, and after-dark energy — the world that built the brand.",
-      "cta": "Inquire for nightlife",
+      "headingFont": "'IBM Plex Sans', sans-serif",
+      "headline": "Nightlife and live shows.",
+      "subline": "Clubs, concerts, and after-dark — the work people know from the feed.",
+      "cta": "Email for a quote",
       "tagline": "Nightlife & concerts",
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },
@@ -115,10 +115,10 @@
         "accent": "#7b5cff",
         "accentText": "#ffffff"
       },
-      "headingFont": "'Segoe UI', system-ui, -apple-system, sans-serif",
-      "headline": "Sound meets\npicture.",
-      "subline": "Music videos, BTS, and artist content — built for timelines and premieres.",
-      "cta": "Start a video project",
+      "headingFont": "'IBM Plex Sans', sans-serif",
+      "headline": "Music videos and artist content.",
+      "subline": "BTS, promos, and edits built for premieres and social drops.",
+      "cta": "Email for a quote",
       "tagline": "Music & artist content",
       "overlay": "",
       "schedule": { "enabled": true, "start": "01-01", "end": "12-31" },

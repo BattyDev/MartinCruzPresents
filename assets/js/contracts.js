@@ -38,7 +38,7 @@ export function makeSnapshot(packageId) {
   };
 }
 
-export function createLead({ name, email, phone, date, packageId }) {
+export function createLead({ name, email, phone, date, packageId, notes }) {
   const at = now();
   const client = {
     id: uid(),
@@ -49,7 +49,7 @@ export function createLead({ name, email, phone, date, packageId }) {
     packageId,
     time: "",
     location: "",
-    notes: "",
+    notes: (notes || "").trim(),
     deposit: null,
     status: "Lead",
     timeline: [{ label: "Created", at }],
