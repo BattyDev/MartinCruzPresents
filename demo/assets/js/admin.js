@@ -114,3 +114,4 @@ subscribe((state, external) => {
   }
   known = new Set(state.clients.map((c) => c.id));
 });
+document.documentElement.dataset.guideReady = "true";

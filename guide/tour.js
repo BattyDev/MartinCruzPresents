@@ -242,6 +242,9 @@ function paint() {
   if (!run) return;
   readUI();
   for (const pane of panes) {
+    if (pane.doc?.documentElement.dataset.guideReady === "true") {
+      pane.viewport.removeAttribute("aria-busy");
+    }
     if (pane.tab && query(pane, ".dashboard:not([hidden])")) {
       const tab = query(pane, '[data-tab="' + pane.tab + '"]');
       pane.tab = null;
@@ -341,7 +344,7 @@ function watchPane(pane, doc, signal) {
   const observer = new MutationObserver(schedule);
   observer.observe(doc.documentElement, {
     attributes: true, childList: true, subtree: true,
-    attributeFilter: ["open", "hidden", "class", "data-selected"],
+    attributeFilter: ["open", "hidden", "class", "data-selected", "data-guide-ready"],
   });
   signal.addEventListener("abort", () => observer.disconnect(), { once: true });
   doc.addEventListener("scroll", schedule, { capture: true, passive: true, signal });
@@ -400,7 +403,6 @@ function configure(pane, config, signal, reload) {
   pane.frame.addEventListener("load", () => {
     const loaded = pane.frame.contentDocument;
     if (!loaded || loaded.URL !== url) return;
-    pane.viewport.removeAttribute("aria-busy");
     pane.doc = loaded;
     watchPane(pane, loaded, signal);
     schedule();

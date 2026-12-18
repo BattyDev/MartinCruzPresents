@@ -314,3 +314,4 @@ if (reelModal && reel && playReelBtn) {
     }
   });
 }
+document.documentElement.dataset.guideReady = "true";

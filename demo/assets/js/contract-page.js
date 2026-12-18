@@ -161,3 +161,4 @@ subscribe(() => {
   if (!client || client.status !== displayedStatus) render();
 });
 await render();
+document.documentElement.dataset.guideReady = "true";
