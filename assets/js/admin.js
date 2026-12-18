@@ -85,7 +85,7 @@ $("feed").onclick = () =>
 $("more").onclick = () => {
   const d = openSheet(
     "Studio options",
-    '<button id="reset">Reset demo</button>',
+    '<div style="display:grid;gap:10px"><a class="btn" href="../guide/" target="_blank" rel="noopener">Open interactive guide</a><button id="reset">Reset demo</button></div>',
   );
   d.querySelector("#reset").onclick = () => {
     const confirm = openSheet(
