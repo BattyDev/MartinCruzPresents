@@ -513,6 +513,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="./tour.css" />
   </head>
   <body data-mobile="guide">
     <div class="shell">
@@ -551,8 +552,9 @@
           <div class="rail-top">
             <div class="chapters" id="chapters"></div>
             <div class="progress-row">
-              <span id="step-count">Step 1 of 14</span>
-              <div class="progress-track">
+              <span id="step-count">Step 1 of 13</span>
+              <span class="score" id="score" role="status">0 / 11 done</span>
+              <div class="progress-track" aria-hidden="true">
                 <div class="progress-fill" id="progress-fill"></div>
               </div>
             </div>
@@ -562,18 +564,24 @@
             <p class="step-kicker" id="step-kicker"></p>
             <h1 class="step-title" id="step-title"></h1>
             <p class="step-summary" id="step-summary"></p>
-            <ul class="points" id="step-points"></ul>
             <div class="try-box" id="try-box" hidden>
-              <span class="try-label">Try it here</span>
-              <p id="try-text"></p>
+              <span class="try-label">Your turn</span>
+              <p id="try-text" class="visually-hidden" aria-live="polite"></p>
+              <button type="button" class="btn task-pill" id="task-pill"></button>
               <div class="try-actions" id="try-actions"></div>
+              <button type="button" class="btn primary mobile-only" id="try-now">Try it now →</button>
             </div>
+            <div class="try-actions" id="step-links"></div>
+            <details class="step-list-toggle" id="step-details">
+              <summary>More details</summary>
+              <p id="step-detail"></p>
+            </details>
             <details class="step-list-toggle">
               <summary>All steps</summary>
               <ol class="step-list" id="step-list"></ol>
             </details>
             <p class="step-note" id="step-note">
-              Demo mode: everything you change here stays in this browser only.
+              Practice changes stay in this browser and apply to the demo copy.
               Use <strong>Reset demo</strong> anytime to restore the sample
               data.
             </p>
@@ -607,6 +615,7 @@
               >
                 Phone
               </button>
+              <button type="button" id="spotlight-btn" aria-pressed="true">Spotlight: On</button>
               <button type="button" id="reload-btn">Reload view</button>
               <a id="open-ext" href="../" target="_blank" rel="noopener"
                 >Open tab ↗</a
@@ -620,23 +629,35 @@
                 <span class="dot">●</span>
                 <span id="label-a">Public site</span>
               </div>
-              <iframe
-                id="frame-a"
-                title="Primary preview pane"
-                src="about:blank"
-              ></iframe>
+              <div class="viewport">
+                <iframe id="frame-a" title="Primary preview pane" src="about:blank"></iframe>
+                <div class="spotlight" aria-hidden="true">
+                  <div class="ring" hidden><span class="beacon"></span></div>
+                  <span class="callout" hidden></span>
+                  <div class="sync-ring" hidden></div>
+                </div>
+              </div>
             </div>
+            <div id="bridge" class="bridge" role="status" hidden>● Watching for changes</div>
             <div class="pane" id="pane-b" hidden>
               <div class="pane-head" id="head-b">
                 <span class="dot">●</span>
                 <span id="label-b">Studio admin</span>
               </div>
-              <iframe
-                id="frame-b"
-                title="Secondary preview pane"
-                src="about:blank"
-              ></iframe>
+              <div class="viewport">
+                <iframe id="frame-b" title="Secondary preview pane" src="about:blank"></iframe>
+                <div class="spotlight" aria-hidden="true">
+                  <div class="ring" hidden><span class="beacon"></span></div>
+                  <span class="callout" hidden></span>
+                  <div class="sync-ring" hidden></div>
+                </div>
+              </div>
             </div>
+          </div>
+          <div class="mobile-task" id="mobile-task" hidden>
+            <button type="button" class="btn task-pill" id="mobile-pill"></button>
+            <button type="button" class="btn" id="mobile-helper" hidden></button>
+            <button type="button" class="btn primary" id="mobile-next">Next →</button>
           </div>
         </section>
       </div>
@@ -644,683 +665,6 @@
 
     <div class="toast" id="toast" role="status" hidden></div>
 
-    <script type="module">
-      import { ready, resetDemo } from "../assets/js/store.js";
-      await ready;
-
-      const CHAPTERS = [
-        { id: "overview", label: "Overview" },
-        { id: "public", label: "Public site" },
-        { id: "admin", label: "Admin" },
-        { id: "sync", label: "How they connect" },
-      ];
-
-      const STEPS = [
-        {
-          id: "welcome",
-          chapter: "overview",
-          kicker: "Overview",
-          title: "How this demo is organized",
-          summary:
-            "This tour walks through what is currently built — the public website, the studio admin, and how edits sync between them. Every pane on the right is live and clickable.",
-          points: [
-            "<strong>Public site (/):</strong> what visitors and potential clients see.",
-            "<strong>Studio admin (/admin/):</strong> where themes, pricing, clients, contracts, and settings are managed.",
-            "<strong>Client signing room (/contract.html):</strong> the standalone link generated for each client to review and sign an agreement.",
-            "<strong>Media picker (/review-media.html):</strong> a private, unlisted sheet for browsing and tagging pulled photos.",
-          ],
-          tryText:
-            "Use Next / Back below, the chapter pills above, or your keyboard Left / Right arrow keys to move through the tour.",
-          mode: "single",
-          paneA: { label: "Public site", url: "../", scroll: "top" },
-          urlText: "/MartinCruzPresents/",
-        },
-        {
-          id: "hero",
-          chapter: "public",
-          kicker: "Public site · 1 of 4",
-          title: "Hero & pop-up highlight reel",
-          summary:
-            "The top of the page runs a muted, looping 20-second cut of the highlight reel behind the headline and starting rates.",
-          points: [
-            "<strong>Starting-rates line:</strong> reads live from the Pricing tab and jumps straight down to Rates when clicked.",
-            "<strong>DM on Instagram:</strong> links directly to the Instagram handle saved in Admin Settings.",
-            "<strong>Play with sound:</strong> opens a pop-up modal containing the full 51-second reel with sound and playback controls. It only downloads the full file when clicked.",
-            "<strong>Auto pause/resume:</strong> the background loop pauses while the modal is open and resumes when closed (Escape, × button, or backdrop click).",
-          ],
-          tryText:
-            "Click Play with sound in the preview to open the modal and see the Watch on Instagram and Book a shoot links.",
-          actions: [
-            {
-              label: "Open reel modal",
-              run: ({ winA }) =>
-                winA?.document.getElementById("play-reel-btn")?.click(),
-            },
-          ],
-          mode: "single",
-          paneA: { label: "Public site · Hero", url: "../", scroll: "top" },
-          urlText: "/MartinCruzPresents/#main",
-        },
-        {
-          id: "work",
-          chapter: "public",
-          kicker: "Public site · 2 of 4",
-          title: "Work gallery & lightbox",
-          summary:
-            "The Work section sits right below the hero without a duplicate inline video player, showing a 6-photo 4:5 grid alongside quick links to Instagram and YouTube.",
-          points: [
-            "<strong>Full-res 4:5 tiles:</strong> uncropped concert photography and editorial edits pulled from Instagram (3 columns on desktop, 2 on mobile).",
-            "<strong>External links:</strong> Watch reel on Instagram and YouTube playlist both pull their URLs from Admin Settings.",
-            "<strong>Lightbox viewer:</strong> clicking any image opens a full-screen preview with previous/next buttons, photo counter, and arrow-key navigation.",
-          ],
-          tryText:
-            "Click any photo in the grid to test the lightbox viewer.",
-          mode: "single",
-          paneA: {
-            label: "Public site · Work",
-            url: "../",
-            scroll: "#gallery",
-          },
-          urlText: "/MartinCruzPresents/#gallery",
-        },
-        {
-          id: "rates",
-          chapter: "public",
-          kicker: "Public site · 3 of 4",
-          title: "Rates & service pre-fill",
-          summary:
-            "Rates display the currently visible packages from the admin Pricing tab, along with any active sale discounts or countdown banners.",
-          points: [
-            "<strong>Fixed & starting rates:</strong> Photo coverage ($200), Video production (Featured, Starting at $400), and GFX & promo art (From $100).",
-            "<strong>Custom scope:</strong> uses the quote-only flag to show “Contact for quote” instead of a dollar amount.",
-            "<strong>Pre-filled inquiry:</strong> clicking Request this service on any card scrolls to the Contact form and selects that package automatically.",
-          ],
-          tryText:
-            "Click Request this service on any card to watch it jump to Contact with that service chosen.",
-          mode: "single",
-          paneA: {
-            label: "Public site · Rates",
-            url: "../",
-            scroll: "#packages",
-          },
-          urlText: "/MartinCruzPresents/#packages",
-        },
-        {
-          id: "about-contact",
-          chapter: "public",
-          kicker: "Public site · 4 of 4",
-          title: "About & inquiry form",
-          summary:
-            "Below Rates are the About portrait/bio and the Contact section with direct links and a booking inquiry form.",
-          points: [
-            "<strong>Editable About bio:</strong> both paragraphs come from the admin Settings tab.",
-            "<strong>Direct contact facts:</strong> email, phone, Instagram handle, and region all update from Settings.",
-            "<strong>Flexible date field:</strong> clients can type any date or timeframe (for example, “March 14 or flexible”) rather than being forced into a calendar picker.",
-            "<strong>Footer links:</strong> includes Instagram, YouTube, brand research, and the photo credits page.",
-          ],
-          tryText:
-            "Scroll slightly up to see About, or look at the form fields here. In the “How they connect” section you can submit a form and watch it land in Admin.",
-          mode: "single",
-          paneA: {
-            label: "Public site · Contact",
-            url: "../",
-            scroll: "#inquiry",
-          },
-          urlText: "/MartinCruzPresents/#inquiry",
-        },
-        {
-          id: "admin-login",
-          chapter: "admin",
-          kicker: "Studio admin · 1 of 5",
-          title: "Admin login & workspace",
-          summary:
-            "The admin lives at /admin/ (unlisted from search engines and not linked on the public site). It matches the dark palette and logo of the public site.",
-          points: [
-            "<strong>Demo PIN gate:</strong> enter any 4 digits (such as 1234) to unlock the dashboard. In production, this is replaced by a real login.",
-            "<strong>Three-column layout:</strong> tabs on the left (Theme, Pricing, Clients, Settings), editor in the middle, and a live preview of the public site on the right (hidden on small screens).",
-            "<strong>Top bar tools:</strong> View site link, the bell icon (recent activity log), and the three-dot menu (Open interactive guide and Reset demo).",
-          ],
-          tryText:
-            "Type any 4 digits and click Open studio, or just click Next to jump right into the unlocked workspace.",
-          mode: "single",
-          paneA: {
-            label: "Studio admin · Login",
-            url: "../admin/",
-            logout: true,
-          },
-          urlText: "/MartinCruzPresents/admin/",
-        },
-        {
-          id: "admin-theme",
-          chapter: "admin",
-          kicker: "Studio admin · 2 of 5",
-          title: "Theme & appearance",
-          summary:
-            "The Theme tab holds four visual skins — Studio (default), Events + Shoots, Nightlife, and Music videos.",
-          points: [
-            "<strong>Click to preview:</strong> selecting a card previews that skin in the right-hand pane without publishing it yet.",
-            "<strong>Make it live:</strong> applies the selected skin to the site.",
-            "<strong>Customize drawer:</strong> edit each theme’s hero headline, hero subline, and call-to-action label.",
-            "<strong>Replace photos (demo):</strong> lets you preview Gallery 1–6 slot uploads with a simulated progress bar (files are not uploaded to a server in demo mode).",
-            "<strong>Manual / Automatic:</strong> optional toggle to schedule themes by calendar window, plus a checkbox to expose a floating theme switcher on the site.",
-          ],
-          tryText:
-            "Click Nightlife or Music videos and expand Customize to see how the preview pane reacts.",
-          mode: "single",
-          paneA: {
-            label: "Studio admin · Theme",
-            url: "../admin/",
-            login: true,
-            tab: "theme",
-          },
-          urlText: "/MartinCruzPresents/admin/ (Theme)",
-        },
-        {
-          id: "admin-pricing",
-          chapter: "admin",
-          kicker: "Studio admin · 3 of 5",
-          title: "Pricing & promo sales",
-          summary:
-            "Manage service packages, display order, visibility, quote-only tiers, and temporary promos.",
-          points: [
-            "<strong>Quick editing:</strong> change a dollar amount inline, drag the grip icon (or use ↑ / ↓) to reorder, or click a row to edit description, included lines, Featured badge, and visibility.",
-            "<strong>Contact for quote:</strong> toggling this hides the dollar amount on the public site and disables the inline price field.",
-            "<strong>Promo / sale wizard:</strong> a 3-step drawer to discount all packages or selected priced packages (quote-only packages are excluded), pick % or $ off, set dates (with This weekend, 1 week, and End of month shortcuts), banner text, and a live countdown.",
-            "<strong>Undo on delete:</strong> deleting a package shows an Undo toast so it can be restored immediately.",
-          ],
-          tryText:
-            "Click Start a sale to inspect the 3-step wizard, or click any package row to open its edit drawer.",
-          mode: "single",
-          paneA: {
-            label: "Studio admin · Pricing",
-            url: "../admin/",
-            login: true,
-            tab: "pricing",
-          },
-          urlText: "/MartinCruzPresents/admin/ (Pricing)",
-        },
-        {
-          id: "admin-clients",
-          chapter: "admin",
-          kicker: "Studio admin · 4 of 5",
-          title: "Clients, contracts & tracking",
-          summary:
-            "Tracks inquiries from first message through signed contract, deposit, and delivery.",
-          points: [
-            "<strong>Search & filters:</strong> search by name, email, Instagram handle, or package. Filter across Lead, Draft, Sent, Viewed, Signed, Booked, Delivered, and Cancelled.",
-            "<strong>3-step contract flow:</strong> (1) Details — including optional Instagram @handle, per-client turnaround override, deliverables & revisions, flexible-date hint, and a Custom total field when Custom scope is selected (auto-unlocking a 50% deposit); (2) Auto-filled contract preview; (3) Demo email composer.",
-            "<strong>Detail drawer actions:</strong> clickable @handle link, Copy signing link, Simulate client signing, Mark deposit paid toggle (adds a Paid badge), status buttons (Booked, Delivered, Cancel, Reopen), Duplicate for new shoot, Download PDF (print view), and Delete client with Undo.",
-            "<strong>Demo outbox:</strong> located at the bottom of the list — shows simulated emails without sending anything to a real inbox.",
-          ],
-          tryText:
-            "Click any sample client row to open its drawer, toggle Mark deposit paid, or expand the sample agreement.",
-          mode: "single",
-          paneA: {
-            label: "Studio admin · Clients",
-            url: "../admin/",
-            login: true,
-            tab: "clients",
-          },
-          urlText: "/MartinCruzPresents/admin/ (Clients)",
-        },
-        {
-          id: "admin-settings",
-          chapter: "admin",
-          kicker: "Studio admin · 5 of 5",
-          title: "Studio settings",
-          summary:
-            "Centralizes the studio details that appear across the public site and inside new contracts.",
-          points: [
-            "<strong>Studio & contact:</strong> business name, default turnaround (days), email, phone, Instagram handle (automatically strips a leading @), and region/travel line.",
-            "<strong>Public links:</strong> Instagram highlight reel URL and YouTube playlist URL (used in the Work header, reel modal, and footer).",
-            "<strong>About bio:</strong> edit the public About paragraphs (separate paragraphs with a blank line).",
-          ],
-          tryText:
-            "Edit any field and click Save settings — the live preview on the right refreshes immediately.",
-          mode: "single",
-          paneA: {
-            label: "Studio admin · Settings",
-            url: "../admin/",
-            login: true,
-            tab: "settings",
-          },
-          urlText: "/MartinCruzPresents/admin/ (Settings)",
-        },
-        {
-          id: "sync-inquiry",
-          chapter: "sync",
-          kicker: "How they connect · 1 of 4",
-          title: "Public inquiry → Admin lead",
-          summary:
-            "Both panes are live below. Submitting the public Contact form on the left creates a new Lead at the top of the Admin Clients list on the right in real time.",
-          points: [
-            "<strong>Live sync:</strong> the admin displays a toast notification and prepends the lead immediately.",
-            "<strong>Flexible dates stay intact:</strong> whatever the client types in Date or timeframe (like “Next Friday or flexible”) stays visible in the row and appears as a hint when creating their contract.",
-            "<strong>One-click conversion:</strong> opening that lead and clicking Create contract carries over their name, email, phone, package, and notes.",
-          ],
-          tryText:
-            "Fill out and submit the form on the left — or use the button below to send a sample inquiry — then click it on the right.",
-          actions: [
-            {
-              label: "Fill sample inquiry",
-              run: ({ winA }) => {
-                const f = winA?.document.getElementById("inquiry-form");
-                if (!f) return;
-                f.elements.name.value = "Jordan Reyes (Demo)";
-                f.elements.email.value = "jordan@example.com";
-                f.elements.phone.value = "(617) 555-0148";
-                f.elements.date.value = "Next Friday or flexible";
-                f.elements.packageId.value = "custom-scope";
-                f.elements.notes.value =
-                  "Nightlife recap + 15 still selects in downtown Boston.";
-                f.scrollIntoView({ behavior: "smooth", block: "center" });
-                flash("Sample inquiry filled — click Send inquiry");
-              },
-            },
-          ],
-          mode: "split",
-          paneA: {
-            label: "Public site · Contact form",
-            url: "../",
-            scroll: "#inquiry",
-          },
-          paneB: {
-            label: "Studio admin · Clients",
-            url: "../admin/",
-            login: true,
-            tab: "clients",
-          },
-          urlText: "Split view: /#inquiry  ↔  /admin/ (Clients)",
-        },
-        {
-          id: "sync-pricing",
-          chapter: "sync",
-          kicker: "How they connect · 2 of 4",
-          title: "Pricing & Settings → Public site",
-          summary:
-            "Changes made in Admin update the public page automatically — hero rate summary, package cards, sale banners, links, and About bio.",
-          points: [
-            "<strong>Inline price edits:</strong> changing a number on the left updates the matching Rates card (and the hero starting-rates line) on the right.",
-            "<strong>Sales & countdowns:</strong> starting a promo adds the banner across the top of the public site and strikes through regular prices.",
-            "<strong>Settings updates:</strong> switching the left pane to Settings lets you update contact links and the About bio and watch the right pane reflect them.",
-          ],
-          tryText:
-            "Change a price on the left (e.g. Photo coverage from 200 to 250) and watch the card on the right update. Use the buttons below to flip between Pricing and Settings.",
-          actions: [
-            {
-              label: "Show Pricing ↔ Rates",
-              run: ({ winA, winB }) => {
-                winA?.document.querySelector('[data-tab="pricing"]')?.click();
-                scrollTarget(winB, "#packages");
-              },
-            },
-            {
-              label: "Show Settings ↔ About",
-              run: ({ winA, winB }) => {
-                winA?.document.querySelector('[data-tab="settings"]')?.click();
-                scrollTarget(winB, "#about");
-              },
-            },
-          ],
-          mode: "split",
-          paneA: {
-            label: "Studio admin · Pricing",
-            url: "../admin/",
-            login: true,
-            tab: "pricing",
-          },
-          paneB: {
-            label: "Public site · Rates",
-            url: "../",
-            scroll: "#packages",
-          },
-          urlText: "Split view: /admin/ (Pricing)  ↔  /#packages",
-        },
-        {
-          id: "sync-contract",
-          chapter: "sync",
-          kicker: "How they connect · 3 of 4",
-          title: "Admin ↔ Client signing room",
-          summary:
-            "Each client contract gets its own standalone link (/contract.html?id=...). Opening it marks the contract Viewed; signing it updates the status to Signed in Admin.",
-          points: [
-            "<strong>What the client sees (right):</strong> the filled-in agreement with their shoot details, deliverables, turnaround days, total, deposit, and balance due — without seeing your admin dashboard.",
-            "<strong>Signature capture:</strong> clients can type their name or draw a signature on the canvas.",
-            "<strong>Status & timeline sync (left):</strong> the client row moves to Signed and records a timestamped entry in their timeline.",
-          ],
-          tryText:
-            "Scroll to the bottom of the signing room on the right and sign the sample contract, then watch “Sample Client — Indie label release” update on the left.",
-          mode: "split",
-          paneA: {
-            label: "Studio admin · Clients",
-            url: "../admin/",
-            login: true,
-            tab: "clients",
-          },
-          paneB: {
-            label: "Client view · Signing room",
-            url: "../contract.html?id=sample-label",
-            scroll: "top",
-          },
-          urlText:
-            "Split view: /admin/ (Clients)  ↔  /contract.html?id=sample-label",
-        },
-        {
-          id: "extras",
-          chapter: "sync",
-          kicker: "How they connect · 4 of 4",
-          title: "Media picker & next links",
-          summary:
-            "Separate from the main navigation is the unlisted Media Picker at /review-media.html, used to browse pulled photos and export selections.",
-          points: [
-            "<strong>Default filter:</strong> Real IG photos (19) — 10 concert slides plus 9 BTS/portrait photos. YouTube thumbnails, reel stills, and videos are kept in separate tabs.",
-            "<strong>Zoom & tag:</strong> tap any photo to inspect it full-size, then tag it Work, About, Poster, or Skip.",
-            "<strong>Copy picks:</strong> exports a plain-text list of tagged filenames and optional notes to paste into a message.",
-          ],
-          tryText:
-            "When you’re finished exploring, jump directly to any page below or hit Reset demo to clear your test edits.",
-          actions: [
-            { label: "Open public site ↗", href: "../" },
-            { label: "Open admin ↗", href: "../admin/" },
-            { label: "Photo credits ↗", href: "../photo-credits.html" },
-          ],
-          mode: "single",
-          paneA: {
-            label: "Unlisted · Media picker",
-            url: "../review-media.html",
-            scroll: "top",
-          },
-          urlText: "/MartinCruzPresents/review-media.html",
-        },
-      ];
-
-      const $ = (id) => document.getElementById(id);
-      const frameA = $("frame-a");
-      const frameB = $("frame-b");
-      const framesEl = $("frames");
-      let index = 0;
-      let phoneMode = false;
-      let toastTimer;
-
-      function flash(msg) {
-        const el = $("toast");
-        el.textContent = msg;
-        el.hidden = false;
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => (el.hidden = true), 2600);
-      }
-
-      function scrollTarget(win, target) {
-        if (!win || !target) return;
-        try {
-          if (target === "top") {
-            win.scrollTo({ top: 0, behavior: "smooth" });
-          } else {
-            win.document
-              .querySelector(target)
-              ?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        } catch {}
-      }
-
-      function applyPaneConfig(frame, cfg, forceReload = false) {
-        return new Promise((resolve) => {
-          if (cfg.logout) {
-            try {
-              sessionStorage.removeItem("mcp-demo-session");
-            } catch {}
-          } else if (cfg.login) {
-            try {
-              sessionStorage.setItem("mcp-demo-session", "open");
-            } catch {}
-          }
-
-          const targetUrl = new URL(cfg.url, location.href).href;
-          const finish = () => {
-            try {
-              const win = frame.contentWindow;
-              const doc = win?.document;
-              if (doc) {
-                doc.querySelectorAll("dialog[open]").forEach((d) => d.close());
-                if (cfg.tab) {
-                  // Wait briefly if admin.js is still finishing async `await ready`
-                  const clickTab = (tries = 0) => {
-                    const btn = doc.querySelector(`[data-tab="${cfg.tab}"]`);
-                    const dash = doc.querySelector(".dashboard");
-                    if (btn && dash && !dash.hidden) {
-                      btn.click();
-                      resolve(win);
-                    } else if (tries < 25) {
-                      setTimeout(() => clickTab(tries + 1), 80);
-                    } else {
-                      resolve(win);
-                    }
-                  };
-                  clickTab();
-                  return;
-                }
-                if (cfg.scroll) {
-                  setTimeout(() => scrollTarget(win, cfg.scroll), 120);
-                }
-              }
-              resolve(win);
-            } catch {
-              resolve(null);
-            }
-          };
-
-          const authState = cfg.logout ? "out" : cfg.login ? "in" : "";
-          const same =
-            !forceReload &&
-            !cfg.logout &&
-            frame.dataset.loadedUrl === targetUrl &&
-            frame.dataset.authState === authState;
-
-          if (same) {
-            finish();
-          } else {
-            frame.dataset.loadedUrl = targetUrl;
-            frame.dataset.authState = authState;
-            frame.addEventListener("load", finish, { once: true });
-            frame.src = targetUrl;
-          }
-        });
-      }
-
-      function renderChapters() {
-        const current = STEPS[index];
-        $("chapters").innerHTML = CHAPTERS.map(
-          (ch) =>
-            `<button type="button" data-ch="${ch.id}" class="${
-              ch.id === current.chapter ? "active" : ""
-            }">${ch.label}</button>`,
-        ).join("");
-      }
-
-      function renderStepList() {
-        $("step-list").innerHTML = STEPS.map(
-          (s, i) =>
-            `<li><button type="button" data-go="${i}" class="${
-              i === index ? "current" : ""
-            }"><span>${i + 1}.</span><span>${s.title}</span></button></li>`,
-        ).join("");
-      }
-
-      function render(forceReload = false) {
-        const step = STEPS[index];
-        $("step-count").textContent = `Step ${index + 1} of ${STEPS.length}`;
-        $("progress-fill").style.width = `${((index + 1) / STEPS.length) * 100}%`;
-        $("step-kicker").textContent = step.kicker;
-        $("step-title").textContent = step.title;
-        $("step-summary").textContent = step.summary;
-        $("step-points").innerHTML = step.points
-          .map((p) => `<li>${p}</li>`)
-          .join("");
-
-        const tryBox = $("try-box");
-        if (step.tryText || step.actions?.length) {
-          tryBox.hidden = false;
-          $("try-text").textContent = step.tryText || "";
-          const actionsEl = $("try-actions");
-          actionsEl.innerHTML = "";
-          for (const act of step.actions || []) {
-            if (act.href) {
-              const a = document.createElement("a");
-              a.className = "btn";
-              a.href = act.href;
-              a.target = "_blank";
-              a.rel = "noopener";
-              a.textContent = act.label;
-              actionsEl.append(a);
-            } else {
-              const b = document.createElement("button");
-              b.type = "button";
-              b.className = "btn";
-              b.textContent = act.label;
-              b.onclick = () =>
-                act.run({
-                  winA: frameA.contentWindow,
-                  winB: frameB.contentWindow,
-                });
-              actionsEl.append(b);
-            }
-          }
-        } else {
-          tryBox.hidden = true;
-        }
-
-        $("prev-btn").disabled = index === 0;
-        $("next-btn").textContent =
-          index === STEPS.length - 1 ? "Restart ↺" : "Next →";
-
-        $("stage-url").textContent = step.urlText;
-        $("open-ext").href = step.paneA.url;
-        $("label-a").textContent = step.paneA.label;
-
-        const isSplit = step.mode === "split";
-        framesEl.classList.toggle("split", isSplit);
-        framesEl.classList.toggle("phone", !isSplit && phoneMode);
-        $("size-desktop").hidden = isSplit;
-        $("size-phone").hidden = isSplit;
-        $("size-phone").disabled = isSplit;
-        $("size-desktop").setAttribute(
-          "aria-pressed",
-          String(isSplit || !phoneMode),
-        );
-        $("size-phone").setAttribute(
-          "aria-pressed",
-          String(!isSplit && phoneMode),
-        );
-
-        $("pane-b").hidden = !isSplit;
-        applyPaneConfig(frameA, step.paneA, forceReload);
-        if (isSplit) {
-          $("label-b").textContent = step.paneB.label;
-          applyPaneConfig(frameB, step.paneB, forceReload);
-        }
-
-        renderChapters();
-        renderStepList();
-        $("rail-body").scrollTop = 0;
-
-        try {
-          history.replaceState(null, "", "#" + step.id);
-        } catch {}
-      }
-
-      $("prev-btn").onclick = () => {
-        if (index > 0) {
-          index--;
-          render();
-        }
-      };
-      $("next-btn").onclick = () => {
-        index = index < STEPS.length - 1 ? index + 1 : 0;
-        render();
-      };
-      $("chapters").onclick = (e) => {
-        const b = e.target.closest("button[data-ch]");
-        if (!b) return;
-        const target = STEPS.findIndex((s) => s.chapter === b.dataset.ch);
-        if (target >= 0) {
-          index = target;
-          render();
-        }
-      };
-      $("step-list").onclick = (e) => {
-        const b = e.target.closest("button[data-go]");
-        if (!b) return;
-        index = Number(b.dataset.go);
-        render();
-      };
-      $("size-desktop").onclick = () => {
-        phoneMode = false;
-        render();
-      };
-      $("size-phone").onclick = () => {
-        if (STEPS[index].mode === "split") return;
-        phoneMode = true;
-        render();
-      };
-      $("reload-btn").onclick = () => {
-        frameA.dataset.loadedUrl = "";
-        frameB.dataset.loadedUrl = "";
-        render(true);
-        flash("Preview reloaded");
-      };
-      $("reset-btn").onclick = () => {
-        if (
-          !confirm(
-            "Reset the demo back to its sample themes, packages, settings, and clients?",
-          )
-        )
-          return;
-        resetDemo();
-        frameA.dataset.loadedUrl = "";
-        frameB.dataset.loadedUrl = "";
-        render(true);
-        flash("Demo restored");
-      };
-
-      // Mobile tab toggle
-      $("m-guide").onclick = () => {
-        document.body.dataset.mobile = "guide";
-        $("m-guide").setAttribute("aria-pressed", "true");
-        $("m-preview").setAttribute("aria-pressed", "false");
-      };
-      $("m-preview").onclick = () => {
-        document.body.dataset.mobile = "preview";
-        $("m-guide").setAttribute("aria-pressed", "false");
-        $("m-preview").setAttribute("aria-pressed", "true");
-      };
-
-      // Keyboard navigation
-      window.addEventListener("keydown", (e) => {
-        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName))
-          return;
-        if (e.key === "ArrowRight" && index < STEPS.length - 1) {
-          index++;
-          render();
-        } else if (e.key === "ArrowLeft" && index > 0) {
-          index--;
-          render();
-        }
-      });
-
-      // Honor URL hash (e.g. /guide/#sync-inquiry)
-      function syncFromHash(force = false) {
-        const hash = location.hash.replace(/^#/, "");
-        const target = STEPS.findIndex((s) => s.id === hash);
-        if (target >= 0 && (force || target !== index)) {
-          index = target;
-          render(force);
-          return true;
-        }
-        return false;
-      }
-
-      window.addEventListener("hashchange", () => syncFromHash(false));
-      if (!syncFromHash(true)) render(true);
-    </script>
+    <script type="module" src="./tour.js"></script>
   </body>
 </html>
