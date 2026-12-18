@@ -374,22 +374,35 @@ function watchPane(pane, doc, signal) {
   }, { signal });
 }
 
-function configure(pane, config, signal) {
-  pane.doc = null;
+function configure(pane, config, signal, reload) {
   pane.tab = config?.tab;
   pane.scrollPending = true;
   pane.ring.hidden = pane.tag.hidden = pane.syncRing.hidden = true;
   if (!config) {
+    pane.doc = null;
     pane.frame.src = "about:blank";
     return;
   }
   $("label-" + pane.name).textContent = config.label;
   const url = workspaceURL(config.path);
-  pane.frame.addEventListener("load", () => {
-    const doc = pane.frame.contentDocument;
-    if (!doc || doc.URL !== url) return;
-    pane.doc = doc;
+  const auth = config.logout ? "out" : config.tab ? "in" : "";
+  const doc = pane.frame.contentDocument;
+  if (!reload && pane.doc && pane.doc === doc && doc.URL.split("#")[0] === url && pane.auth === auth) {
+    doc.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
     watchPane(pane, doc, signal);
+    if (!config.tab && run.step.id === "hero") doc.defaultView.scrollTo(0, 0);
+    schedule();
+    return;
+  }
+  pane.doc = null;
+  pane.auth = auth;
+  pane.viewport.setAttribute("aria-busy", "true");
+  pane.frame.addEventListener("load", () => {
+    const loaded = pane.frame.contentDocument;
+    if (!loaded || loaded.URL !== url) return;
+    pane.viewport.removeAttribute("aria-busy");
+    pane.doc = loaded;
+    watchPane(pane, loaded, signal);
     schedule();
   }, { signal });
   pane.frame.src = url;
@@ -627,20 +640,21 @@ function previewSize(usePhone) {
   schedule();
 }
 
-function go(at, updateHash = true, keepPhase = false) {
+function go(at, updateHash = true, reload = false) {
   clearTimeout(syncTimer);
   clearBridge();
   run?.controller.abort();
   const step = steps[at];
   index = at;
-  const phaseState = keepPhase ? { leadId: run.leadId, phase: step.id === "sync-inquiry" ? run.phase : 0 } : { phase: 0 };
-  run = { step, controller: new AbortController(), state: get(), ...phaseState };
+  const phaseState = reload && at === run?.index && step.id === "sync-inquiry"
+    ? { leadId: run.leadId, phase: run.phase } : { phase: 0 };
+  run = { step, index: at, controller: new AbortController(), state: get(), ...phaseState };
   if (step.a.logout) sessionStorage.removeItem(sessionKey);
   else if (step.a.tab || step.b?.tab) sessionStorage.setItem(sessionKey, "open");
   if (!step.tasks) setMobile(false);
   renderStep();
-  configure(a, step.a, run.controller.signal);
-  configure(b, step.b, run.controller.signal);
+  configure(a, step.a, run.controller.signal, reload);
+  configure(b, step.b, run.controller.signal, reload);
   if (updateHash && location.hash !== "#" + step.id) history.replaceState(null, "", "#" + step.id);
 }
 
@@ -656,7 +670,7 @@ function reset() {
   localStorage.removeItem(storageKey("mcp-media-picks-v1"));
   sessionStorage.removeItem(sessionKey);
   completed.clear();
-  go(0);
+  go(0, true, true);
   announce("Practice site restored");
 }
 

@@ -36,6 +36,15 @@
 }
 .bridge.synced { color: #09090b; background: #6ee7b7; }
 .viewport { min-width: 0; min-height: 0; position: relative; }
+.viewport[aria-busy="true"] iframe { visibility: hidden; }
+.viewport[aria-busy="true"]::after {
+  content: "Loading practice page…";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
 .spotlight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .ring, .sync-ring {
   position: absolute;
