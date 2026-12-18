@@ -1,0 +1,5 @@
+/* Suppress double-tap zoom while preserving panning and pinch-to-zoom.
+   Existing gestures, such as drawing a signature, can override this default. */
+:where(*) {
+  touch-action: manipulation;
+}
