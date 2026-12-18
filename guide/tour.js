@@ -244,6 +244,10 @@ function paint() {
   for (const pane of panes) {
     if (pane.doc?.documentElement.dataset.guideReady === "true") {
       pane.viewport.removeAttribute("aria-busy");
+      if (!run.ready.has(pane)) {
+        run.ready.add(pane);
+        updateHelper();
+      }
     }
     if (pane.tab && query(pane, ".dashboard:not([hidden])")) {
       const tab = query(pane, '[data-tab="' + pane.tab + '"]');
@@ -543,6 +547,13 @@ function runHelper() {
   schedule();
 }
 
+function updateHelper() {
+  if (!run.step.helper) return;
+  const available = run.ready.has(run.step.id === "sync-contract" ? b : a);
+  $("mobile-helper").disabled = !available;
+  $("try-actions").querySelector("[data-helper]").disabled = !available;
+}
+
 function renderProgress() {
   const step = run.step;
   const done = completed.has(step.id);
@@ -600,7 +611,12 @@ function renderStep() {
   $("try-box").hidden = $("mobile-task").hidden = !step.tasks;
   $("try-actions").replaceChildren();
   $("step-links").replaceChildren();
-  if (step.helper) $("try-actions").append(option(step.helper[0], runHelper));
+  if (step.helper) {
+    const helper = option(step.helper[0], runHelper);
+    helper.dataset.helper = "";
+    $("try-actions").append(helper);
+    updateHelper();
+  }
   if (step.id === "sync-pricing") {
     $("try-actions").append(option("Pricing ↔ Rates", () => switchPricing(false)),
       option("Settings ↔ About", () => switchPricing(true)));
@@ -650,7 +666,7 @@ function go(at, updateHash = true, reload = false) {
   index = at;
   const phaseState = reload && at === run?.index && step.id === "sync-inquiry"
     ? { leadId: run.leadId, phase: run.phase } : { phase: 0 };
-  run = { step, index: at, controller: new AbortController(), state: get(), ...phaseState };
+  run = { step, index: at, controller: new AbortController(), state: get(), ready: new Set(), ...phaseState };
   if (step.a.logout) sessionStorage.removeItem(sessionKey);
   else if (step.a.tab || step.b?.tab) sessionStorage.setItem(sessionKey, "open");
   if (!step.tasks) setMobile(false);
